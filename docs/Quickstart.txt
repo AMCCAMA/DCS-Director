@@ -1,38 +1,18 @@
-DCS导演控制台 V1.044 快速上手  |  Windows x64
+DCS导演控制台 V1.045 快速上手  |  Windows x64
 
 图解安装与使用说明见 docs\Install.zh-CN.md 和 docs\Guide.zh-CN.md。
 For illustrated instructions, open docs\Install.en.md and docs\Guide.en.md.
 
-English quick start
-The source build uses locally installed DCS terrain and generic unit symbols. Some offline maps, aircraft data, reference ranges and contact details are optional.
-Open Settings (gear) and select English at the top. Select 简体中文 to switch back. The app remembers your choice.
-At first launch, select the DCS game or dedicated server folder containing Mods\terrains. Check the theater list and confirm. Remote viewers also need local terrain files for buildings, roads and rivers.
-Change the folder in Settings → Folders & host plugin. If you choose Set up later, the prompt will return at the next launch.
-In Kneeboard, drop a .miz file, select a group, then click Fit. Scroll to zoom. In 3D, drag with the middle button to rotate and tilt.
-When importing a mission or project, let terrain preloading finish for smoother navigation. Skip waiting or press Esc to continue early. Range overlays follow the camera during movement. Allow the detailed layer to settle before reading a boundary.
-Click Save for a .knee.json project or Export to preview the pages and choose PDF, PNG ZIP or .miz.
-For a local host, close DCS, select Dedicated server or DCS client and verify the Saved Games profile before installing the plugin.
-For laser tracking, update the host plugin. Green indicates a matching spot position. A dashed amber circle means tracking is unconfirmed. Check the active laser status for details.
-Start the host, load a mission and unpause it. Switch to Director. Auto-detect local host selects the active profile. If several hosts are running, choose one before you click Connect.
-Turn off auto-detection to choose a profile manually. The console keeps an established session on its original host.
-Open Share. Auto listens on all local IPv4 adapters including VPNs. To restrict access, select a specific local IP. The default TCP port is 42788. Check the IP and port for players. The IP registered by DCS is a suggestion. For LAN or VPN connections, select Use local address. If using a gateway, verify the separate TCP forwarding rule for the console.
-After starting sharing, send the address and invite code privately in separate messages. Players can paste the address into Host IP to fill in the port.
-To join, use Join remote in Director and enter the host IP, port, name and code. No local host plugin required. Everyone joins as a viewer. Only the host can grant or revoke control.
-New one-time code allows one login and expires when sharing stops. Copy reusable code enables repeated joins on this host profile, including after restarting sharing. Revoke the reusable code or clear unused one-time codes before removing a guest. All viewers see both sides.
-For timeouts, check the current IPs and incoming TCP activity on the host. If no attempt arrives, check the gateway, VPN destination and TCP forwarding.
-
 点击齿轮打开设置，在顶部选择 English 或简体中文。程序会记住上次选择。
-仓库源码版请先选择本机 DCS 战区。未配备本地资料时使用分类图标，部分离线地图、挂载编辑、参考射程和联系方式不可用。
 只看地图或制作膝板，完成第一、二节即可。第三节供玩家房主和专服管理员使用。
 
 一、启动程序
 
-1. 源码版请在项目根目录打开 PowerShell，安装 .NET 10 SDK 后执行以下命令。
-   dotnet build "DCS Director.sln" -c Release
-2. 构建成功后进入 bin\Release\net10.0-windows，双击 DCS导演控制台.exe。
-   保留同目录下的 DLL、JSON 和 Bridge 文件夹。重复启动会唤回已有窗口。
+1. 安装版请双击文件名以 -Setup-x64.exe 结尾的安装程序，完成后从开始菜单启动。
+2. 免安装版请将 -win-x64.zip 完整解压到新文件夹，双击 DCS导演控制台.exe。
+   移动程序时请保留整个文件夹。
 3. 首次使用先选择含 Mods\terrains 的 DCS 安装目录，核对列表里的战区并点击「确认并继续」。不要选择 Saved Games。远程连接时也需读取本机战区才能显示建筑、道路和河流。
-4. 点击设置，在标题旁确认版本号为 V1.044。如果仍是旧版本，请检查桌面快捷方式是否指向旧目录。
+4. 点击设置，在标题旁确认版本号为 V1.045。如果仍是旧版本，请检查桌面快捷方式是否指向旧目录。
 5. 点击左上角图标查看当前版本。
 
 二、查看地图和制作膝板
@@ -47,7 +27,7 @@ For timeouts, check the current IPs and incoming TCP activity on the host. If no
    点齿轮进入「设置 → 画质与性能」。3D 默认中档，低档优先流畅，高档在「地形晕渲」中增强山体、林冠、草地和沙丘。
    勾选「开启 GPU 加速」可自动选择或指定显卡。确认下方显示正在使用的显卡。显卡不可用时自动回到 CPU。
    底部「显示」可切换 3D 画质、单独开关「2D 精细」。停稳后中、高档会继续细化。画质不改变任务高程和航点。
-   观察山谷、洼地和山脊时，选择「地形晕渲」，可取消勾选「楼体」。地形高度默认为 1×，点击「剖面」可核对两点之间的地形变化。
+   观察山谷、洼地和山脊时，选择「地形晕渲」，可取消勾选「楼体」。地形高度默认为 1×。
    勾选「道路」可查看本机 DCS 路网中的桥梁。放大 3D 地图查看桥面，初次载入会自动更新索引。
    初次加载地图会在后台准备数据，「显示」面板出现「DCS 本机地表」或「DCS 区域概览」表示已读到本机地表。
    导入任务或工程时会预读战区地表、道路和楼体，准备邻近缩放层。等进度框关闭后再操作，或按 Esc、点「跳过等待」提前进入。Windows 可按需回收文件缓存。在线卫星影像按需读取。
@@ -129,3 +109,21 @@ For timeouts, check the current IPs and incoming TCP activity on the host. If no
    请更新开服电脑上的主机插件。绿圈表示光斑回读与目标位置一致，橙色虚线表示尚未确认，请查看「正在照射」中的状态。
    照射由任务脚本维持，需要结束时请点击「停止」。
 8. 在「指挥 → 消息」里选择收件组群、填写正文和显示时间（1 至 600 秒），可点选地图地点或单位附加四种坐标，再点「发送组群消息」。
+
+English quick start
+Download the EXE installer (-Setup-x64.exe) or the portable ZIP (-win-x64.zip). For the portable edition, extract the whole folder before opening DCS导演控制台.exe.
+Open Settings (gear) and select English at the top. Select 简体中文 to switch back. The app remembers your choice.
+At first launch, select the DCS game or dedicated server folder containing Mods\terrains. Check the theater list and confirm. Remote viewers also need local terrain files for buildings, roads and rivers.
+Change the folder in Settings → Folders & host plugin. If you choose Set up later, the prompt will return at the next launch.
+In Kneeboard, drop a .miz file, select a group, then click Fit. Scroll to zoom. In 3D, drag with the middle button to rotate and tilt.
+When importing a mission or project, let terrain preloading finish for smoother navigation. Skip waiting or press Esc to continue early. Range overlays follow the camera during movement. Allow the detailed layer to settle before reading a boundary.
+Click Save for a .knee.json project or Export to preview the pages and choose PDF, PNG ZIP or .miz.
+For a local host, close DCS, select Dedicated server or DCS client and verify the Saved Games profile before installing the plugin.
+For laser tracking, update the host plugin. Green indicates a matching spot position. A dashed amber circle means tracking is unconfirmed. Check the active laser status for details.
+Start the host, load a mission and unpause it. Switch to Director. Auto-detect local host selects the active profile. If several hosts are running, choose one before you click Connect.
+Turn off auto-detection to choose a profile manually. The console keeps an established session on its original host.
+Open Share. Auto listens on all local IPv4 adapters including VPNs. To restrict access, select a specific local IP. The default TCP port is 42788. Check the IP and port for players. The IP registered by DCS is a suggestion. For LAN or VPN connections, select Use local address. If using a gateway, verify the separate TCP forwarding rule for the console.
+After starting sharing, send the address and invite code privately in separate messages. Players can paste the address into Host IP to fill in the port.
+To join, use Join remote in Director and enter the host IP, port, name and code. No local host plugin required. Everyone joins as a viewer. Only the host can grant or revoke control.
+New one-time code allows one login and expires when sharing stops. Copy reusable code enables repeated joins on this host profile, including after restarting sharing. Revoke the reusable code or clear unused one-time codes before removing a guest. All viewers see both sides.
+For timeouts, check the current IPs and incoming TCP activity on the host. If no attempt arrives, check the gateway, VPN destination and TCP forwarding.

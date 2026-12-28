@@ -38,18 +38,13 @@ Click the gear at the top right and choose **English** or **简体中文**. The 
 | Inspect relief | Switch to **3D**, hold the middle mouse button and drag to change heading and pitch |
 | Return to the route | Click **Fit**. Switch to **2D** for a north-up view |
 | Measure | Choose **Measure** and pick two points or units. Hold `Shift` to select the ground. Press `Esc` to exit |
-| Inspect a ridge | Choose **Profile**, select the endpoints and move along the profile to locate the corresponding map position |
 | Adjust visual clutter | Open **Display** to toggle labels, buildings, roads, unit categories and other layers |
-
-![Profile between A and B with the sample location on the map](media/en/profile.jpg)
-
-**Figure 2 · Read a ridge.** Select **Profile** and pick A and B. Move along the graph and watch the marker on the line above. The cursor here is about 6 km from A. The curve shows ground elevation. Check the waypoint table separately for aircraft altitude. Press `Esc` to exit.
 
 **Relief and scale.** Set the height multiplier to 1× for an unexaggerated view. Use the light menu to compare terrain at different times of day. The rendering preset does not change mission time or waypoint altitude.
 
-**Terrain coverage.** An overview can appear before the final detailed layer. Gray hatching indicates unavailable data. If the expected land is missing, check the installed theater and game folder before relying on a profile. Remote guests need their own local theater files.
+**Terrain coverage.** An overview can appear before the final detailed layer. Gray hatching indicates unavailable data. If the expected land is missing, check the installed theater and game folder. Remote guests need their own local theater files.
 
-**Graphics.** Start at medium quality. If movement is uneven, try a lower 3D grade or change the GPU in Settings. On unsupported hardware the app can use the CPU. The [Direct3D 11 preview](Install.en.md#preview) is separate from the everyday GPU computation option.
+**Graphics.** Start at medium quality. If movement is uneven, try a lower 3D grade or change the GPU in Settings. On unsupported hardware the app can use the CPU.
 
 <a id="route"></a>
 
@@ -57,7 +52,7 @@ Click the gear at the top right and choose **English** or **简体中文**. The 
 
 ![Planned route replay above the Batumi coast with aircraft and timeline](media/en/route.gif)
 
-**Figure 3 · Check the timing.** Click **Replay** or drag the slider. Compare the clock as the aircraft passes each numbered point with the planned arrival in the list. Replay interpolates the flight plan and skips mission scripts and flight physics.
+**Figure 2 · Check the timing.** Click **Replay** or drag the slider. Compare the clock as the aircraft passes each numbered point with the planned arrival in the list. Replay interpolates the flight plan and skips mission scripts and flight physics.
 
 ### Waypoints and timing
 
@@ -81,7 +76,7 @@ Choose departure and arrival airfields or carriers. If both use the same site, o
 
 ![Kneeboard preview showing the map page, group, units and export options](media/en/export.jpg)
 
-**Figure 4 · Check the pages.** Select the group at the top right and click **Next** to check the table after the route map. Here the preview shows page 1 of 2. Check **Export groups** separately. You may have selected more groups than the one in the preview.
+**Figure 3 · Check the pages.** Select the group at the top right and click **Next** to check the table after the route map. Here the preview shows page 1 of 2. Check **Export groups** separately. You may have selected more groups than the one in the preview.
 
 1. Select **Export → Export groups**. Choose individual groups or **All players**. Check the page headers for every group.
 2. Review routes, notes, radio data, maps and support pages. The attack range overlay appears only in the desktop map.
@@ -100,7 +95,7 @@ Follow [host setup](Install.en.md#host) on the computer running the DCS host. St
 
 ![Director with a selected group, aircraft trails and live data on the right](media/en/director.jpg)
 
-**Figure 5 · Inspect a group.** Pick a group on the left, find its label on the map and read speed, altitude and fuel on the right. The six groups shown here are simulated. For your own session, check the connection status, mission name and clock.
+**Figure 4 · Inspect a group.** Pick a group on the left, find its label on the map and read speed, altitude and fuel on the right. The six groups shown here are simulated. For your own session, check the connection status, mission name and clock.
 
 - Search by player, group, unit or model. Check coalition and category filters before assuming a unit is absent.
 - Select a group to inspect its members and route. Fit the route to the screen to review the full sequence. A group can have multiple occupied crew seats.
@@ -112,7 +107,7 @@ Follow [host setup](Install.en.md#host) on the computer running the DCS host. St
 
 ![Recent trails of six simulated groups along the Black Sea coast](media/en/trails.gif)
 
-**Figure 6 · Follow movement.** Enable **Trails** under **Display**. Compare the full picture with the selected group alone. In 3D the vertical lines connect positions in the air to the ground below.
+**Figure 5 · Follow movement.** Enable **Trails** under **Display**. Compare the full picture with the selected group alone. In 3D the vertical lines connect positions in the air to the ground below.
 
 ### Make changes deliberately
 
@@ -144,7 +139,7 @@ Use the same version of DCS Director. In **Director**, while disconnected, click
 
 ![Display panel and an orange reference range on the map](media/en/display.jpg)
 
-**Figure 7 · Isolate one layer.** Open **Display → Attack range**, choose a coalition and lower opacity to see the ground below. The orange overlay uses an example value. These estimates do not predict a hit and are omitted from exported kneeboard pages.
+**Figure 6 · Isolate one layer.** Open **Display → Attack range**, choose a coalition and lower opacity to see the ground below. The orange overlay uses an example value. These estimates do not predict a hit and are omitted from exported kneeboard pages.
 
 In **Display**, enable **Attack range**. Filter by coalition or category, or use **Pick group** and select a unit while panning. Set each side’s color and opacity independently. **Terrain masking** controls the shaded area separately.
 
@@ -170,6 +165,6 @@ In **Display**, enable **Attack range**. Filter by coalition or category, or use
 
 ## Illustration credits
 
-The app rendered the Black Sea coast near [Batumi](https://www.geodatos.net/en/coordinates/georgia/batumi), [Gonio](https://mapcarta.com/13574620) and [Khelvachauri](https://en.wikipedia.org/wiki/Khelvachauri), Georgia, from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed on 28 December 2026. SRTM & GMTED2010 data courtesy of the U.S. Geological Survey. Bathymetry from NOAA ETOPO1. [Attribution details](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Routes, groups, clocks, trails and ranges are simulated. Only the illustrations are included. No mission, theater file or raw elevation tile is distributed.
+The app rendered the Black Sea coast near [Batumi](https://www.geodatos.net/en/coordinates/georgia/batumi), [Gonio](https://mapcarta.com/13574620) and [Khelvachauri](https://en.wikipedia.org/wiki/Khelvachauri), Georgia, from [Mapzen Terrain Tiles](https://registry.opendata.aws/terrain-tiles/) accessed on 28 December 2026. SRTM & GMTED2010 data courtesy of the U.S. Geological Survey. Bathymetry from NOAA ETOPO1. [Attribution details](https://github.com/tilezen/joerd/blob/master/docs/attribution.md). Routes, groups, clocks, trails and ranges are simulated.
 
 For map and data attribution, see the [reference notes](Guide.zh-CN.md#sources).

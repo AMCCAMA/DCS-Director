@@ -7,9 +7,9 @@
     <RootNamespace>Director</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.44</Version>
-    <DirectorFingerprint>712F272FCCD8162210E6ABCE6B4F1475486D37C0B6AEF32E54CA9002AD140E24</DirectorFingerprint>
-    <InformationalVersion>V1.044</InformationalVersion>
+    <Version>1.0.45</Version>
+    <DirectorFingerprint>9D2EA0340660BE710D368CA1D546EF28FBE1AD4753727ADBD7A4E3384CF2F675</DirectorFingerprint>
+    <InformationalVersion>V1.045</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <PlatformTarget>x64</PlatformTarget>
     <NuGetAuditMode>all</NuGetAuditMode>
@@ -40,7 +40,7 @@
     <Content Include="@(LocalMapFile->Exists())" CopyToOutputDirectory="PreserveNewest" />
     <!-- Preserve relative links in the offline manuals. Only ship the listed illustrations. -->
     <Content Include="README.md;docs\Home.en.md;docs\Guide.zh-CN.md;docs\Guide.en.md;docs\Install.zh-CN.md;docs\Install.en.md;docs\media\director.svg" CopyToOutputDirectory="PreserveNewest" />
-    <Illustration Include="setup.svg;folder.png;kneeboard.jpg;profile.jpg;export.jpg;director.jpg;display.jpg;route.gif;trails.gif" />
+    <Illustration Include="setup.svg;folder.png;kneeboard.jpg;export.jpg;director.jpg;display.jpg;route.gif;trails.gif" />
     <Content Include="@(Illustration->'docs\media\zh\%(Identity)');@(Illustration->'docs\media\en\%(Identity)')" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="docs\Quickstart.txt" TargetPath="$(AssemblyName) 快速上手.txt" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="System.IO" />

@@ -54,7 +54,7 @@
       <Path Fill="#19194C" Data="M0 122L34 131 70 125 149 145H0Z M240 145L321 128 350 134 408 112V145Z"/>
      </Canvas>
     </Border>
-    <Border Width="168" Height="168" Background="White" CornerRadius="84" VerticalAlignment="Bottom">
+    <Border x:Name="WingFrame" Width="168" Height="168" Background="White" CornerRadius="84" VerticalAlignment="Bottom">
      <Image x:Name="WingBadge" RenderOptions.BitmapScalingMode="HighQuality"
             AutomationProperties.Name="{DynamicResource Ui.PolarisVolunteerAirWingEmblem}"/>
     </Border>

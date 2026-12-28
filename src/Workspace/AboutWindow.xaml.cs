@@ -32,6 +32,7 @@ public partial class AboutWindow : Window
         InitializeComponent();
         Icon = ApplicationArtwork.Icon;
         WingBadge.Source = ApplicationArtwork.Badge;
+        if (WingBadge.Source is null) WingFrame.Visibility = Visibility.Collapsed;
         LoadContacts();
         if (SystemParameters.ClientAreaAnimation)
             Loaded += (_, _) =>

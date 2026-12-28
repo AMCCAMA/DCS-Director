@@ -27,6 +27,7 @@ public partial class Main : Window
         InitializeComponent();
         Icon = ApplicationArtwork.Icon;
         BrandImage.Source = ApplicationArtwork.Header;
+        if (BrandImage.Source is null) BrandButton.Content = new TextBlock { Text = "ⓘ", FontSize = 24, Width = 38, TextAlignment = TextAlignment.Center };
         navigation = new(Map);
         InitInstruments();
         InitShell();

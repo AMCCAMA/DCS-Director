@@ -2,30 +2,31 @@
 
 # Install and launch
 
-| Workflow | Requirements | Host bridge |
+Open **Assets** on the [latest release](https://github.com/AMCCAMA/DCS-Director/releases/latest). Choose either Windows 10/11 x64 package. Both include the desktop runtime.
+
+| Edition | File ending | Launch from |
 | --- | --- | --- |
-| Edit missions and export kneeboards | Windows x64, .NET 10 SDK, a local DCS theater | Not required |
-| Host a multiplayer mission | The same setup and a DCS host profile initialized at least once | Install on the hosting PC for that profile |
-| Join a remote session | Desktop app, local DCS theater and a host invitation | Only the host installs it |
+| [EXE installer](#setup) | `-Setup-x64.exe` | Start menu or desktop shortcut |
+| [Portable ZIP](#portable) | `-win-x64.zip` | `DCS导演控制台.exe` in the extracted folder |
 
-## 1. Get the source
+<a id="setup"></a>
 
-On the repository page, choose **Code → Download ZIP** and extract the entire archive to a writable directory. Alternatively, clone the repository with Git. Open the folder containing `DCS Director.sln` in File Explorer, then select **Open in Terminal**.
+## 1. EXE installer
 
-The repository download contains source code. Build it before launching the program.
+1. Run the installer and select **下一步** (Next).
+2. Under **安装位置** (Location), keep the default folder or choose a folder for the current Windows user.
+3. Under **快捷方式** (Shortcuts), choose whether to add a desktop shortcut. Check the destination and click **安装** (Install).
+4. Leave **启动 DCS导演控制台** (Launch) checked and click **完成** (Finish). Continue to [first launch](#first).
 
-## 2. Build and run
+<a id="portable"></a>
 
-Install the [Windows x64 .NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and reopen PowerShell. The first command should list a `10.0.x` SDK. Restoring packages requires access to NuGet or an existing local cache.
+## 2. Portable ZIP
 
-~~~powershell
-dotnet --list-sdks
-dotnet restore "DCS Director.csproj"
-dotnet build "DCS Director.sln" -c Release --no-restore
-& ".\bin\Release\net10.0-windows\DCS导演控制台.exe"
-~~~
+1. Right-click the file ending in `-win-x64.zip`, select **Extract All** and choose a new writable folder.
+2. Open the extracted folder. Find **DCS导演控制台.exe** alongside the `Assets`, `Bridge` and `docs` folders and the DLL files.
+3. Double-click the executable. Keep all files together when moving the app. Running inside the archive or moving only the EXE can leave required files behind.
 
-You can now launch the EXE directly. Keep the DLLs, JSON files and `Bridge` folder beside it. To use this build on another PC, copy the complete output folder and install the x64 **.NET 10 Desktop Runtime** on that PC.
+<a id="first"></a>
 
 ## 3. Switch to English and select the right folders
 
@@ -67,7 +68,7 @@ The files are `Scripts\Hooks\SkyDirectorHook.lua`, `Scripts\SkyDirector\Mission.
 
 ## 5. Optional local data
 
-You can build without any external data pack. Features depend on the data available on your machine.
+Check that the required DCS theater is installed on each computer, including remote viewers.
 
 | Missing data | Expected behavior |
 | --- | --- |
@@ -77,22 +78,8 @@ You can build without any external data pack. Features depend on the data availa
 | Aircraft loadout and radio catalog | Original mission values are retained. Offline reconfiguration requires the relevant station definitions |
 | Reference ranges | Available host values are used. Units without known values have no estimated ring |
 
-<a id="preview"></a>
+## Update or remove
 
-## 6. Optional Direct3D 11 preview
-
-Close the normal app and run the following command from the source folder. Use a new output directory. The preview keeps host profiles separate and uses temporary graphics settings.
-
-~~~powershell
-& ".\bin\Release\net10.0-windows\DCS导演控制台.exe" --map-preview ".\artifacts\preview" --gpu --d3d11-map --english
-~~~
-
-Close the preview and launch normally to return to WPF presentation. The normal GPU computation setting is independent of this preview.
-
-## Updates and troubleshooting
-
-- **SDK missing**　Install the x64 SDK, reopen the terminal and run `dotnet --list-sdks` again.
-- **Build cannot replace a file**　Save your project and close the running app before rebuilding.
-- **Multiple DCS instances**　The game folder supplies terrain. The Saved Games profile selects the host. Disable auto-detection and choose the instance manually if necessary.
-- **Update**　Save, close, update the source and rebuild. For a host, stop DCS before reinstalling or checking the bridge.
-- **Remove**　Stop sharing and close the app. Keep your mission and project files before removing the build directory. Host scripts and local settings are separate. Check the profile and back it up before changing those files.
+- **Installer**　Save projects, exit the app and run the new installer. To uninstall, find DCS导演控制台 under Apps in Windows Settings.
+- **Portable**　Extract the new version into a fresh folder. Confirm you can open your projects and move personal files out before removing the old folder.
+- **Host plugin**　Only the host needs this step. Stop DCS and check the correct profile under **Folders & host plugin** after an update. Host scripts and personal settings live outside the app folder.

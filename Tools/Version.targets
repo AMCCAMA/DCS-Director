@@ -28,9 +28,6 @@
                 var stamp=Regex.Match(xml,@"<DirectorFingerprint>(\w+)</DirectorFingerprint>");
                 var localFile=Path.Combine(root,"Local","Build.fingerprint");
                 var localStamp=File.Exists(localFile)?File.ReadAllText(localFile,utf).Trim():"";
-                var list=Path.Combine(root,"Local","DevelopmentSources.txt");
-                var extras=new System.Collections.Generic.HashSet<string>(
-                    File.Exists(list) ? File.ReadAllLines(list,utf) : new string[0],StringComparer.OrdinalIgnoreCase);
                 if(!tag.Success || !stamp.Success)throw new InvalidDataException("Invalid project version");
                 var index=int.Parse(tag.Groups[1].Value)*1000+int.Parse(tag.Groups[2].Value);
                 var source=new StringBuilder();
@@ -45,14 +42,15 @@
                         var bytes=File.ReadAllBytes(path);
                         if(path==ProjectFile)
                             bytes=utf.GetBytes(Regex.Replace(xml,@"<(Version|InformationalVersion|DirectorFingerprint)>[^<]+</\1>",""));
-                        else if(Path.GetDirectoryName(path)==root && (path.EndsWith(".md") || path.EndsWith(".txt")))
+                        else if(Path.GetDirectoryName(path)==Path.Combine(root,"docs") &&
+                                (Path.GetFileName(path)=="Guide.zh-CN.md" || Path.GetFileName(path)=="Quickstart.txt"))
                         {
                             docs[path]=utf.GetString(bytes);
                             bytes=utf.GetBytes(label.Replace(docs[path],"VERSION"));
                         }
                         var relative=item.ItemSpec.Replace('\\','/');
                         var optional=relative.StartsWith("Assets/") || relative.StartsWith("UnitArt/") || relative.StartsWith("Local/")
-                            || relative.StartsWith("Tools/Installer/") || relative=="Tools/Publish.ps1" || extras.Contains(relative);
+                            || relative.StartsWith("Tools/Installer/") || relative=="Tools/Publish.ps1";
                         (optional ? local : source).Append(relative).Append(':').Append(BitConverter.ToString(sha.ComputeHash(bytes))).Append('\n');
                     }
                     var hash=BitConverter.ToString(sha.ComputeHash(utf.GetBytes(source.ToString()))).Replace("-","");
@@ -96,7 +94,7 @@
   <Target Name="UpdateDirectorVersion" BeforeTargets="PrepareForBuild;GetAssemblyVersion"
           Condition="'$(MSBuildProjectFile)'=='DCS Director.csproj' and '$(DesignTimeBuild)'!='true' and '$(SkipVersionUpdate)'!='true'">
     <ItemGroup>
-      <DirectorInput Include="$(MSBuildProjectFile);*.cs;*.xaml;Bridge\*.lua;Shaders\*.hlsl;UnitArt\*.resources;UnitArt\*.gz;UnitArt\*.tsv;使用说明.md;DCS Director 快速上手.txt;Tools\Version.targets;Tools\Installer\*.iss;Tools\Installer\*.ps1;Tools\Installer\*.isl;Tools\Installer\Art\*.bmp" />
+      <DirectorInput Include="$(MSBuildProjectFile);src\**\*.cs;src\**\*.xaml;Local\Checks\**\*.cs;Bridge\*.lua;Shaders\*.hlsl;UnitArt\*.resources;UnitArt\*.gz;UnitArt\*.tsv;docs\Guide.zh-CN.md;docs\Quickstart.txt;Tools\Version.targets;Tools\Installer\*.iss;Tools\Installer\*.ps1;Tools\Installer\*.isl;Tools\Installer\Art\*.bmp" />
       <DirectorInput Include="Tools\Publish.ps1" Condition="Exists('Tools\Publish.ps1')" />
       <DirectorInput Include="Local\InstallRoots.txt" Condition="Exists('Local\InstallRoots.txt')" />
       <DirectorInput Include="Local\Contacts.json" Condition="Exists('Local\Contacts.json')" />

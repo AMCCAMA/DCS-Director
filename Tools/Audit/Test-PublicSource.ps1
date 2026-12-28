@@ -18,23 +18,33 @@ try {
         if ($line -notmatch '^100(?:644|755) [a-f0-9]+ 0\t(.+)$') { throw 'Unexpected file type, link or unmerged index entry.' }
         $Matches[1]
     }
-    foreach ($p in '.gitignore','.gitattributes','global.json','README.md','README.en.md','使用说明.md','DCS Director 快速上手.txt',
-        'docs/Install.zh-CN.md','docs/Install.en.md','docs/Guide.en.md','docs/flight-deck.svg',
-        'DCS Director.csproj','DCS Director.sln','Tools/Version.targets','App.cs','Main.xaml','Main.xaml.cs',
+    $illustrations = @('docs/media/director.svg') + @(foreach ($locale in 'zh','en') {
+        foreach ($file in 'setup.svg','folder.png','profile.jpg','kneeboard.jpg','director.jpg','display.jpg','export.jpg','route.gif','trails.gif') {
+            "docs/media/$locale/$file"
+        }
+    })
+    foreach ($p in '.gitignore','.gitattributes','global.json','README.md','docs/Home.en.md','docs/Guide.zh-CN.md','docs/Quickstart.txt',
+        'docs/Install.zh-CN.md','docs/Install.en.md','docs/Guide.en.md','Tools/Audit/Test-PublicSource.ps1',
+        'DCS Director.csproj','DCS Director.sln','Tools/Version.targets','src/Application/App.cs','src/Workspace/Main.xaml','src/Workspace/Main.xaml.cs',
         'Bridge/SkyDirectorHook.lua','Bridge/Catalog.lua','Bridge/Mission.lua','Shaders/Landscape.hlsl',
         'Shaders/LiveUnits.hlsl','Shaders/Natural.hlsl','Shaders/Projection.hlsl','Shaders/RangeBlend.hlsl') {
         if ($paths -cnotcontains $p) { throw "Not staged: $p" }
     }
+    foreach ($p in $illustrations) {
+        if ($paths -cnotcontains $p) { throw "Missing illustration: $p" }
+    }
     $disallowed = @($paths | Where-Object {
+        ($_ -match '^docs/media/|\.(svg|png|jpe?g|gif|webp|avif|tiff?|bgra|mp4|webm)$' -and $illustrations -cnotcontains $_) -or
         $_ -match '(^|/)\.[^/]+/|(^|/)(Assets|UnitArt|Local|artifacts|Delivery|bin|obj|node_modules|Saved Games|sdk)(/|$)' -or
         $_ -match '(^|/)(AGENTS|SKILL|MEMORY)\.md$|\.(jsonl|ndjson|etl|etl[x]|mdmp|sqlite|db|tsv|csv|bmp|pdf|tar|nupkg)$' -or
         $_ -match '^Tools/Installer/(Art/|.*\.isl$)' -or
-        $_ -match '(^|/)\.env|\.local\.|\.(miz|knee\.json|exe|dll|pdb|zip|7z|rar|bak|key|pem|pfx|log|resources|tiles|bin|dat|png|bmp|ico|gz|dmp)$'
+        $_ -match '(^|/)\.env|\.local\.|\.(miz|knee\.json|exe|dll|pdb|zip|7z|rar|bak|key|pem|pfx|log|resources|tiles|bin|dat|bmp|ico|gz|dmp)$'
     })
     $disallowed += @(Read-DirectorIndex ls-files --cached --ignored --exclude-per-directory=.gitignore)
     $allow = @(Read-DirectorIndex show ':.gitignore' | Where-Object { $_ -cmatch '^!/[^*?]+[^/]$' } | ForEach-Object { $_.Substring(2) })
     $disallowed += @($paths | Where-Object { $allow -cnotcontains $_ })
     if ($disallowed.Count) { throw "Local or ignored files staged: $(($disallowed | Sort-Object -Unique) -join ', ')" }
+    if (@($allow | Where-Object { $paths -cnotcontains $_ }).Count) { throw 'The index is missing files listed in .gitignore.' }
 
     # Search staged blobs rather than a potentially different working copy.
     $rules = @(

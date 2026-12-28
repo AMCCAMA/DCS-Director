@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 240" width="1200" height="240" role="img" aria-labelledby="title">
+  <title id="title">DCS Director</title>
+  <defs>
+    <clipPath id="panel"><rect width="1200" height="240" rx="22"/></clipPath>
+    <linearGradient id="ink"><stop stop-color="#ecede5"/><stop offset="1" stop-color="#97afa9"/></linearGradient>
+  </defs>
+  <g clip-path="url(#panel)">
+    <path fill="#f6f5ef" d="M0 0h1200v240H0z"/>
+    <g fill="none" stroke="url(#ink)" stroke-width="1.5">
+    <path d="M867 -5C855 66 980 60 938 128S828 190 856 255"/>
+    <path d="M881 -5C869 66 992 60 952 128S845 190 870 255"/>
+    <path d="M895 -5C883 66 1004 60 966 128S862 190 884 255"/>
+    <path d="M909 -5C897 66 1016 60 980 128S879 190 898 255"/>
+    <path d="M923 -5C911 66 1028 60 994 128S896 190 912 255"/>
+    <path d="M937 -5C925 66 1040 60 1008 128S913 190 926 255"/>
+    <path d="M951 -5C939 66 1052 60 1022 128S930 190 940 255"/>
+    <path d="M965 -5C953 66 1064 60 1036 128S947 190 954 255"/>
+    <path d="M979 -5C967 66 1076 60 1050 128S964 190 968 255"/>
+    <path d="M993 -5C981 66 1088 60 1064 128S981 190 982 255"/>
+    <path d="M1007 -5C995 66 1100 60 1078 128S998 190 996 255"/>
+    <path d="M1021 -5C1009 66 1112 60 1092 128S1015 190 1010 255"/>
+    <path d="M1035 -5C1023 66 1124 60 1106 128S1032 190 1024 255"/>
+    <path d="M1049 -5C1037 66 1136 60 1120 128S1049 190 1038 255"/>
+    <path d="M1063 -5C1051 66 1148 60 1134 128S1066 190 1052 255"/>
+    <path d="M1077 -5C1065 66 1160 60 1148 128S1083 190 1066 255"/>
+    <path d="M1091 -5C1079 66 1172 60 1162 128S1100 190 1080 255"/>
+    <path d="M1105 -5C1093 66 1184 60 1176 128S1117 190 1094 255"/>
+    </g>
+    <g transform="translate(64 33)">
+      <circle cx="91" cy="91" r="68" fill="#ff6c40"/>
+      <path fill="#f6f5ef" d="M-3 102 206 5l-84 144-37-38z"/>
+      <path fill="#102f3e" d="m0 95 205-90L86 105zm93 13L205 5l-82 136z"/>
+      <path fill="#102f3e" d="m82 113 21 24-34 24z"/>
+    </g>
+    <text x="304" y="154" fill="#102f3e" font-family="Segoe UI,Helvetica,Arial,sans-serif" font-weight="700" font-size="101" letter-spacing="-4">DCS Director</text>
+  </g>
+</svg>

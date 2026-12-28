@@ -1,4 +1,4 @@
-[Home](../README.en.md) / **Installation** / [User guide](Guide.en.md) · [简体中文](Install.zh-CN.md)
+[Home](Home.en.md) / **Installation** / [User guide](Guide.en.md) · [简体中文](Install.zh-CN.md)
 
 # Install and launch
 
@@ -31,14 +31,26 @@ You can now launch the EXE directly. Keep the DLLs, JSON files and `Bridge` fold
 
 The first dialog is in Simplified Chinese. Choose the installation containing `Mods\terrains` and click **确认并继续** to confirm, or **稍后设置** to skip. Click the gear at the upper right of the main window and select **English**. The app remembers your choice.
 
+![Game root for terrain and Saved Games profile for the host plugin](media/en/setup.svg)
+
+**Figure 1 · Find the right level.** For maps, select the folder that contains `Mods`. Only the computer hosting a session needs a profile. Its `Config` folder should belong to the instance you run.
+
 | Setting | Select | Verify |
 | --- | --- | --- |
 | DCS installation | The client or dedicated server installation root | It contains `Mods\terrains` and the theater list appears |
 | Settings → Folders & host plugin → host profile | The hosting instance under Saved Games | It contains `Config` and belongs to the instance running the mission |
 
+![DCS folder picker with two installed theaters](media/en/folder.png)
+
+**Figure 2 · Check the green status line.** Click **Browse** (选择文件夹). Here the app found Caucasus and Marianas. Your list depends on what you installed. If it is empty, check that you picked the game root one level above `Mods`.
+
 If the map shows gray hatching, check the installed theater first. Remote sharing does not transfer terrain.
 
 **Quick check**　Select a practice flight, click **Fit**, switch between 2D and 3D, then click **Export** to open the page preview. For offline kneeboards, continue to the [user guide](Guide.en.md).
+
+![Kneeboard workspace with group list, numbered route and waypoint editor](media/en/kneeboard.jpg)
+
+**Figure 3 · Test the workspace.** Select a group on the left. You should see numbered waypoints in the center and an editor on the right. The [Batumi example](Guide.en.md#sources) uses a custom route and dusk lighting. The built-in practice flight will look different.
 
 <a id="host"></a>
 

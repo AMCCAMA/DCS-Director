@@ -7,9 +7,9 @@
     <RootNamespace>Director</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.43</Version>
-    <DirectorFingerprint>A411686A2D5CC73184B234977FAD714E850CBC153EF7439E6F061A4A288E328B</DirectorFingerprint>
-    <InformationalVersion>V1.043</InformationalVersion>
+    <Version>1.0.44</Version>
+    <DirectorFingerprint>712F272FCCD8162210E6ABCE6B4F1475486D37C0B6AEF32E54CA9002AD140E24</DirectorFingerprint>
+    <InformationalVersion>V1.044</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <PlatformTarget>x64</PlatformTarget>
     <NuGetAuditMode>all</NuGetAuditMode>
@@ -19,8 +19,12 @@
     <Description>DCS 地形、任务膝板及专服调试工作台</Description>
     <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
     <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**;Delivery\**;Tools\Audit\**;Local\**;Assets\**;UnitArt\**</DefaultItemExcludes>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <EnableDefaultPageItems>false</EnableDefaultPageItems>
   </PropertyGroup>
   <ItemGroup>
+    <Compile Include="src\**\*.cs;Local\Checks\**\*.cs" />
+    <Page Include="src\**\*.xaml" />
     <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="8" />
     <PackageReference Include="Vortice.Direct3D11" Version="3.9.0" />
     <PackageReference Include="Vortice.D3DCompiler" Version="3.9.0" />
@@ -34,8 +38,11 @@
     <Content Include="Bridge\*.lua" CopyToOutputDirectory="PreserveNewest" />
     <LocalMapFile Include="Assets\director.ico;Assets\PolarisB2.png;Assets\PolarisWing.png;Assets\F16C-profile.png;Assets\Airfields.tsv;Assets\RunwayEnds.tsv;Assets\valley.bin;Assets\wide.bin;Assets\overview0.dat;Assets\overview1.dat;Assets\overview2.dat;Assets\overview3.dat;Assets\overview4.dat;Assets\MarianasWWII.json;Assets\MarianasWWII.tiles" />
     <Content Include="@(LocalMapFile->Exists())" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="使用说明.md" CopyToOutputDirectory="PreserveNewest" />
-    <Content Include="DCS Director 快速上手.txt" TargetPath="$(AssemblyName) 快速上手.txt" CopyToOutputDirectory="PreserveNewest" />
+    <!-- Preserve relative links in the offline manuals. Only ship the listed illustrations. -->
+    <Content Include="README.md;docs\Home.en.md;docs\Guide.zh-CN.md;docs\Guide.en.md;docs\Install.zh-CN.md;docs\Install.en.md;docs\media\director.svg" CopyToOutputDirectory="PreserveNewest" />
+    <Illustration Include="setup.svg;folder.png;kneeboard.jpg;profile.jpg;export.jpg;director.jpg;display.jpg;route.gif;trails.gif" />
+    <Content Include="@(Illustration->'docs\media\zh\%(Identity)');@(Illustration->'docs\media\en\%(Identity)')" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="docs\Quickstart.txt" TargetPath="$(AssemblyName) 快速上手.txt" CopyToOutputDirectory="PreserveNewest" />
     <Using Include="System.IO" />
     <Using Include="System.Globalization" />
     <Using Include="System.Windows" />

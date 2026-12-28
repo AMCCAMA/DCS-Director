@@ -1,0 +1,4 @@
+# Version.targets hashes file bytes. A checkout must preserve the source
+# line endings, even when the local Git client has core.autocrlf enabled.
+* -text whitespace=cr-at-eol
+*.cs diff=csharp

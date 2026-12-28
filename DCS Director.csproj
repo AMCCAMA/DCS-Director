@@ -1,0 +1,48 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>DCS导演控制台</AssemblyName>
+    <RootNamespace>Director</RootNamespace>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.0.43</Version>
+    <DirectorFingerprint>A411686A2D5CC73184B234977FAD714E850CBC153EF7439E6F061A4A288E328B</DirectorFingerprint>
+    <InformationalVersion>V1.043</InformationalVersion>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <PlatformTarget>x64</PlatformTarget>
+    <NuGetAuditMode>all</NuGetAuditMode>
+    <ApplicationIcon Condition="Exists('Assets\director.ico')">Assets\director.ico</ApplicationIcon>
+    <Product>$(AssemblyName)</Product>
+    <AssemblyTitle>$(AssemblyName)</AssemblyTitle>
+    <Description>DCS 地形、任务膝板及专服调试工作台</Description>
+    <SatelliteResourceLanguages>zh-Hans;en</SatelliteResourceLanguages>
+    <DefaultItemExcludes>$(DefaultItemExcludes);artifacts\**;Delivery\**;Tools\Audit\**;Local\**;Assets\**;UnitArt\**</DefaultItemExcludes>
+  </PropertyGroup>
+  <ItemGroup>
+    <RuntimeHostConfigurationOption Include="System.GC.ConserveMemory" Value="8" />
+    <PackageReference Include="Vortice.Direct3D11" Version="3.9.0" />
+    <PackageReference Include="Vortice.D3DCompiler" Version="3.9.0" />
+    <EmbeddedResource Include="Shaders\*.hlsl" />
+    <EmbeddedResource Include="UnitArt\Profiles.resources" LogicalName="Director.UnitArt.resources" Condition="Exists('UnitArt\Profiles.resources') And Exists('UnitArt\Index.tsv')" />
+    <EmbeddedResource Include="UnitArt\Index.tsv" LogicalName="Director.UnitArt.tsv" Condition="Exists('UnitArt\Profiles.resources') And Exists('UnitArt\Index.tsv')" />
+    <EmbeddedResource Include="UnitArt\Aircraft.tsv.gz" LogicalName="Director.Aircraft.gz" Condition="Exists('UnitArt\Aircraft.tsv.gz')" />
+    <EmbeddedResource Include="UnitArt\Ranges.tsv" LogicalName="Director.Ranges.tsv" Condition="Exists('UnitArt\Ranges.tsv')" />
+    <EmbeddedResource Include="Local\Contacts.json" LogicalName="Director.Contacts.json" Condition="Exists('Local\Contacts.json')" />
+    <EmbeddedResource Include="Local\InstallRoots.txt" LogicalName="Director.InstallRoots.txt" Condition="Exists('Local\InstallRoots.txt')" />
+    <Content Include="Bridge\*.lua" CopyToOutputDirectory="PreserveNewest" />
+    <LocalMapFile Include="Assets\director.ico;Assets\PolarisB2.png;Assets\PolarisWing.png;Assets\F16C-profile.png;Assets\Airfields.tsv;Assets\RunwayEnds.tsv;Assets\valley.bin;Assets\wide.bin;Assets\overview0.dat;Assets\overview1.dat;Assets\overview2.dat;Assets\overview3.dat;Assets\overview4.dat;Assets\MarianasWWII.json;Assets\MarianasWWII.tiles" />
+    <Content Include="@(LocalMapFile->Exists())" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="使用说明.md" CopyToOutputDirectory="PreserveNewest" />
+    <Content Include="DCS Director 快速上手.txt" TargetPath="$(AssemblyName) 快速上手.txt" CopyToOutputDirectory="PreserveNewest" />
+    <Using Include="System.IO" />
+    <Using Include="System.Globalization" />
+    <Using Include="System.Windows" />
+    <Using Include="System.Windows.Media" />
+    <Using Include="System.Text.Json" />
+    <Using Include="System.Text.Json.Serialization" />
+    <Using Include="System.Windows.Controls" />
+  </ItemGroup>
+  <Import Project="Tools\Version.targets" />
+</Project>

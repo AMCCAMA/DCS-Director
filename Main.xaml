@@ -1,0 +1,409 @@
+<Window x:Class="Director.Main" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:d="clr-namespace:Director"
+ Title="{x:Static d:App.DisplayName}" Width="1600" Height="1000" MinWidth="1080" MinHeight="675"
+ FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="14.5" Background="#DAEAF5" Foreground="#10223E"
+ UseLayoutRounding="True" TextOptions.TextFormattingMode="Ideal" AllowDrop="True" WindowStartupLocation="CenterScreen">
+ <WindowChrome.WindowChrome>
+  <WindowChrome CaptionHeight="67" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+ </WindowChrome.WindowChrome>
+ <Window.Resources><ResourceDictionary Source="Frost.xaml"/></Window.Resources>
+ <Grid x:Name="Root">
+  <d:MapPane x:Name="Map"/>
+  <Grid x:Name="TopBar" VerticalAlignment="Top" Margin="18,16,18,0">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Border x:Name="Brand" Style="{StaticResource Capsule}" Padding="16,5,9,5">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Button x:Name="BrandButton" Style="{StaticResource Plain}" WindowChrome.IsHitTestVisibleInChrome="True"
+             Padding="2" Margin="0,0,7,0" ToolTip="{DynamicResource Ui.AboutContact}" AutomationProperties.Name="{DynamicResource Ui.AboutContact}" Click="OpenAbout">
+      <Image x:Name="BrandImage" Width="38" Height="38"
+             RenderOptions.BitmapScalingMode="HighQuality" RenderTransformOrigin="0.5,0.5">
+       <Image.RenderTransform><ScaleTransform x:Name="BrandScale"/></Image.RenderTransform>
+      </Image>
+     </Button>
+     <TextBlock x:Name="Wordmark" Text="{x:Static d:App.DisplayName}" FontSize="21" FontWeight="SemiBold" VerticalAlignment="Center" Margin="0,0,10,0"/>
+     <Border Style="{StaticResource Divider}"/>
+     <Button x:Name="ModeBtn" Style="{StaticResource Strip}" WindowChrome.IsHitTestVisibleInChrome="True" ToolTip="{DynamicResource Ui.SwitchWorkspace}">
+      <StackPanel Orientation="Horizontal"><TextBlock x:Name="ModeText" Text="{DynamicResource Ui.Kneeboard}"/><TextBlock FontFamily="{StaticResource Symbols}" FontSize="13" Text="&#xE70D;" VerticalAlignment="Center" Margin="13,0,1,0"/></StackPanel>
+     </Button>
+    </StackPanel>
+   </Border>
+   <Border x:Name="Actions" Grid.Column="1" Style="{StaticResource Capsule}" HorizontalAlignment="Center" Width="435" WindowChrome.IsHitTestVisibleInChrome="True">
+    <Grid>
+     <StackPanel x:Name="ProjectTools" Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+      <Button x:Name="OpenBtn" Content="{DynamicResource Ui.OpenMission}" Tag="&#xE8B7;" Style="{StaticResource Plain}"/>
+      <Border Style="{StaticResource Divider}"/>
+      <Button x:Name="SaveBtn" Content="{DynamicResource Ui.Save}" Tag="&#xE74E;" ToolTip="{DynamicResource Ui.SaveKneeJsonCtrlS}" Style="{StaticResource Plain}"/>
+      <Button x:Name="PrintBtn" Content="{DynamicResource Ui.Export}" Tag="&#xE749;" Style="{StaticResource Primary}" Margin="12,0,0,0" Padding="17,5"/>
+     </StackPanel>
+     <UniformGrid x:Name="LiveTools" Rows="1" Visibility="Collapsed">
+      <Button x:Name="LibraryTab" Content="{DynamicResource Ui.Library}" Style="{StaticResource Strip}"/>
+      <Button x:Name="PreviewTab" Content="{DynamicResource Ui.Staged0}" Style="{StaticResource Strip}"/>
+      <TextBlock x:Name="ViewerLabel" Visibility="Collapsed" FontWeight="SemiBold" Foreground="#007D64" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+      <Button x:Name="OrdersTab" Content="{DynamicResource Ui.UnitDetails}" Style="{StaticResource Strip}"/>
+      <Button x:Name="DirectorTab" Content="{DynamicResource Ui.Command}" Style="{StaticResource Strip}"/>
+     </UniformGrid>
+    </Grid>
+   </Border>
+   <Border x:Name="SessionPanel" Grid.Column="2" Style="{StaticResource Capsule}" Padding="15,5,9,5" WindowChrome.IsHitTestVisibleInChrome="True">
+    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+     <Ellipse x:Name="StatusDot" Width="10" Height="10" Fill="{StaticResource Blue}" Margin="1,0,9,0"/>
+     <TextBlock x:Name="SessionLabel" Text="{DynamicResource Ui.Project}" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15"/>
+     <Border Style="{StaticResource Divider}" Margin="14,0"/>
+     <TextBlock x:Name="TheatreLabel" Text="{DynamicResource Ui.Caucasus}" FontWeight="SemiBold" VerticalAlignment="Center" MaxWidth="104" TextTrimming="CharacterEllipsis" FontSize="15"/>
+     <TextBlock x:Name="ClockIcon" FontFamily="{StaticResource Symbols}" Text="&#xE823;" FontSize="16" Margin="17,0,7,0" VerticalAlignment="Center"/>
+     <TextBlock x:Name="SessionTime" Text="00:00:00" VerticalAlignment="Center" FontWeight="SemiBold" FontSize="15" MinWidth="66" Margin="3,0,0,0"/>
+     <Border x:Name="OnlineSplit" Style="{StaticResource Divider}" Visibility="Collapsed"/>
+     <Button x:Name="ConnectBtn" Visibility="Collapsed" Content="{DynamicResource Ui.Connect}" Style="{StaticResource Link}"/>
+     <Button x:Name="SettingsBtn" Content="&#xE713;" FontSize="19" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui.SettingsMapQualityGPUAnd}" AutomationProperties.Name="{DynamicResource Ui.Settings}"/>
+     <Border Style="{StaticResource Divider}"/>
+     <Button x:Name="MinBtn" Style="{StaticResource Icon}" Content="&#xE921;" ToolTip="{DynamicResource Ui.Minimize}" AutomationProperties.Name="{DynamicResource Ui.Minimize}" FontSize="13"/>
+     <Button x:Name="MaxBtn" Style="{StaticResource Icon}" Content="&#xE922;" ToolTip="{DynamicResource Ui.Maximize}" AutomationProperties.Name="{DynamicResource Ui.MaximizeOrRestore}" FontSize="13"/>
+     <Button x:Name="CloseBtn" Style="{StaticResource Icon}" Content="&#xE8BB;" ToolTip="{DynamicResource Ui.Close}" AutomationProperties.Name="{DynamicResource Ui.Close}" FontSize="14"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Grid x:Name="Workspace" Margin="18,88,18,98">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <Border x:Name="Roster" Width="320" Style="{StaticResource Glass}" Padding="15,14,15,12">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Top">
+      <DockPanel>
+       <Button x:Name="FoldRoster" Style="{StaticResource Icon}" Content="&#xE76B;" ToolTip="{DynamicResource Ui.HideGroups}" DockPanel.Dock="Right" AutomationProperties.Name="{DynamicResource Ui.HideGroups}"/>
+       <TextBlock x:Name="TitleLabel" Style="{StaticResource PanelTitle}" Margin="4,0,0,0"/>
+      </DockPanel>
+      <TextBlock x:Name="Counts" Style="{StaticResource Hint}" Margin="4,4,4,12"/>
+      <TextBlock x:Name="OnlineNames" Style="{StaticResource Hint}" Margin="4,0,4,8" Visibility="Collapsed" TextWrapping="Wrap" MaxHeight="60" TextTrimming="CharacterEllipsis"/>
+      <Grid>
+       <TextBox x:Name="Find" Padding="32,5,8,5" ToolTip="{Binding Text,ElementName=RosterHint}" AutomationProperties.Name="{Binding Text,ElementName=RosterHint}"/>
+       <TextBlock IsHitTestVisible="False" VerticalAlignment="Center" Margin="14,0,0,0" FontFamily="{StaticResource Symbols}" Text="&#xE721;" Foreground="{StaticResource Slate}"/>
+       <TextBlock IsHitTestVisible="False" VerticalAlignment="Center" Margin="39,0,0,0" Foreground="#71829B" x:Name="RosterHint" Text="{DynamicResource Ui.SearchGroupsUnitsOrTypes}">
+        <TextBlock.Style><Style TargetType="TextBlock"><Setter Property="Visibility" Value="Collapsed"/><Style.Triggers>
+         <DataTrigger Binding="{Binding Text,ElementName=Find}" Value=""><Setter Property="Visibility" Value="Visible"/></DataTrigger>
+        </Style.Triggers></Style></TextBlock.Style>
+       </TextBlock>
+      </Grid>
+      <UniformGrid Rows="1" Margin="0,4,0,3"><ComboBox x:Name="Sides" ToolTip="{DynamicResource Ui.FilterByCoalition}"/><ComboBox x:Name="Kinds" ToolTip="{DynamicResource Ui.FilterByType}"/></UniformGrid>
+      <DockPanel x:Name="GroupButtons" Margin="0,1,0,5">
+       <Button DockPanel.Dock="Right" x:Name="Fit" Content="{DynamicResource Ui.FitAll}" Style="{StaticResource Link}" Padding="12,5" ToolTip="{DynamicResource Ui.ShowAllSelectedRoutesOr}"/>
+       <Button x:Name="Just" Content="{DynamicResource Ui.Focus}" Padding="8,5" ToolTip="{DynamicResource Ui.CenterOnTheCurrentGroup}"/><Button x:Name="NewGroup" Content="{DynamicResource Ui.New}" Tag="&#xE710;" Padding="9,5"/>
+       <Button x:Name="ShareBtn" DockPanel.Dock="Right" Style="{StaticResource Link}" Padding="4,5" Visibility="Collapsed"/>
+       <TextBlock x:Name="LiveGroupTitle" TextTrimming="CharacterEllipsis" Visibility="Collapsed" Text="{DynamicResource Ui.MissionGroups}" Style="{StaticResource Section}"/>
+      </DockPanel>
+     </StackPanel>
+     <StackPanel DockPanel.Dock="Bottom" x:Name="Locator">
+      <StackPanel x:Name="MemberPicker">
+       <Border Style="{StaticResource Hr}"/>
+       <TextBlock Text="{DynamicResource Ui.Members}" Style="{StaticResource Section}" Margin="4,2,4,6"/>
+       <ComboBox x:Name="FlightMember" ItemTemplate="{StaticResource MemberRow}" TextSearch.TextPath="Name" ToolTip="{DynamicResource Ui.SelectAMemberToLocate}" AutomationProperties.Name="{DynamicResource Ui.Members}"/>
+      </StackPanel>
+      <Border Style="{StaticResource Hr}"/>
+      <DockPanel>
+       <Button DockPanel.Dock="Right" x:Name="ToggleLocate" Style="{StaticResource Icon}" Content="&#xE70D;" ToolTip="{DynamicResource Ui.ExpandOrCollapseLocationTools}" AutomationProperties.Name="{DynamicResource Ui.FindALocation}"/>
+       <TextBlock x:Name="LocateTitle" Text="{DynamicResource Ui.Airfield}" Style="{StaticResource Section}" Margin="4,3"/>
+      </DockPanel>
+      <StackPanel x:Name="LocateTools">
+       <DockPanel x:Name="AirPanel" Margin="0,0,0,4">
+        <Button DockPanel.Dock="Right" x:Name="FieldInfo" Content="{DynamicResource Ui.Info}" Style="{StaticResource Link}" Padding="4,5"/>
+        <Button DockPanel.Dock="Right" x:Name="LocateField" Content="{DynamicResource Ui.Runway}" Style="{StaticResource Link}" Padding="4,5"/>
+        <ComboBox x:Name="Airports" MaxDropDownHeight="310" ToolTip="{DynamicResource Ui.DCSAirfieldLocator}"/>
+       </DockPanel>
+       <DockPanel Margin="2,3">
+        <TextBlock DockPanel.Dock="Left" Text="{DynamicResource Ui.Town}" Style="{StaticResource Section}" Margin="2,0,6,0"/>
+        <TextBlock x:Name="TownCount" Style="{StaticResource Hint}" HorizontalAlignment="Right" FontSize="11.5"/>
+       </DockPanel>
+       <DockPanel>
+        <Button x:Name="FindTown" Content="{DynamicResource Ui.Go}" DockPanel.Dock="Right" Style="{StaticResource Link}" Padding="9,4"/>
+        <TextBox x:Name="TownSearch" ToolTip="{DynamicResource Ui.EnterAnEnglishOrChinese}" AutomationProperties.Name="{DynamicResource Ui.SearchPlaces}"/>
+       </DockPanel>
+       <ComboBox x:Name="Towns" MaxDropDownHeight="270" ToolTip="{DynamicResource Ui.ChooseATownThenClick}"/>
+      </StackPanel>
+     </StackPanel>
+     <Grid>
+      <ListBox x:Name="Groups" Margin="0,3" VirtualizingPanel.VirtualizationMode="Recycling"/>
+      <TextBlock x:Name="EmptyRoster" Text="{DynamicResource Ui.NoMatchingGroups}" Foreground="{StaticResource Slate}" Visibility="Collapsed" VerticalAlignment="Center" HorizontalAlignment="Center"/>
+     </Grid>
+    </DockPanel>
+   </Border>
+   <Grid x:Name="CanvasArea" Grid.Column="1">
+    <StackPanel x:Name="Solar" HorizontalAlignment="Center" VerticalAlignment="Top">
+     <Border Style="{StaticResource Glass}" CornerRadius="21" Padding="2" HorizontalAlignment="Center">
+      <Button x:Name="SkyBtn" Style="{StaticResource Plain}" ToolTip="{DynamicResource Ui.ChangeLocal3DLighting}" Padding="12,5">
+       <StackPanel Orientation="Horizontal">
+        <Grid Width="22" Height="22" Margin="0,0,8,0">
+         <Ellipse x:Name="SkyDot" Fill="#FFA232" Width="16" Height="16"/>
+         <Path x:Name="SkySign" Data="M1,12 L21,12 M4,16 L18,16 M7,20 L15,20" Stroke="#C5620E" StrokeThickness="1.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+        </Grid>
+        <TextBlock x:Name="SkyText" Text="{DynamicResource Ui.Dusk}" FontWeight="SemiBold" FontSize="15" VerticalAlignment="Center"/>
+        <TextBlock Text="&#xE70D;" FontFamily="{StaticResource Symbols}" VerticalAlignment="Center" FontSize="12" Margin="10,1,0,0"/>
+       </StackPanel>
+      </Button>
+     </Border>
+     <Border x:Name="SkyMenu" Style="{StaticResource Glass}" Padding="11,10,11,11" Visibility="Collapsed" Width="335" Margin="0,8,0,0">
+      <StackPanel>
+       <DockPanel Margin="5,5,6,10">
+        <TextBlock DockPanel.Dock="Right" x:Name="SkyAngle" FontSize="13" VerticalAlignment="Center" Foreground="{StaticResource Slate}"/>
+        <TextBlock Text="{DynamicResource Ui.Lighting}" FontSize="17" FontWeight="SemiBold"/>
+       </DockPanel>
+       <UniformGrid x:Name="Lights" Rows="1"/>
+       <DockPanel Margin="6,5,0,0">
+        <Button x:Name="SkyLandscape" DockPanel.Dock="Right" Style="{StaticResource Link}" Content="{DynamicResource Ui.Relief}" Padding="8,3"/>
+        <TextBlock Text="{DynamicResource Ui.LightingOnlyMissionTimeStays}" VerticalAlignment="Center" Foreground="{StaticResource Slate}" FontSize="13"/>
+       </DockPanel>
+      </StackPanel>
+     </Border>
+    </StackPanel>
+    <Button x:Name="RevealRoster" Content="{DynamicResource Ui.Groups}" Style="{StaticResource Plain}" Visibility="Collapsed" Tag="&#xE8FD;" Background="White" Padding="18,9" Height="48" VerticalAlignment="Top" HorizontalAlignment="Left"/>
+    <StackPanel VerticalAlignment="Top" HorizontalAlignment="Right" Margin="8,0,12,0">
+     <Button x:Name="RevealInspector" Content="{DynamicResource Ui.Details}" Style="{StaticResource Plain}" Tag="&#xE89F;" Visibility="Collapsed" Background="White" Padding="17,9" Height="48" Margin="0,0,0,11"/>
+     <Border Style="{StaticResource Glass}" Width="52" Height="58" HorizontalAlignment="Right" CornerRadius="25">
+      <Button x:Name="North" Style="{StaticResource Plain}" Padding="0" ToolTip="{DynamicResource Ui.North}" AutomationProperties.Name="{DynamicResource Ui.ResetToNorthUp}">
+       <StackPanel><TextBlock Text="N" FontSize="12" HorizontalAlignment="Center" Margin="0,0,0,2"/>
+        <Path x:Name="Needle" Data="M1,29 L15,1 29,29 15,22 Z M9,22 L15,10 21,22 15,19 Z" Fill="#112744" Stretch="Fill" Width="19" Height="21" RenderTransformOrigin=".5,.5"/>
+       </StackPanel>
+      </Button>
+     </Border>
+    </StackPanel>
+    <Border x:Name="MapZoom" Style="{StaticResource Glass}" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,12,0" Padding="4,4" CornerRadius="20">
+     <StackPanel>
+      <Button x:Name="ZScale" FontSize="14" Style="{StaticResource Plain}" Content="1×" ToolTip="{DynamicResource Ui.ChangeTerrainScale1Is}"/>
+      <Button x:Name="Plus" Style="{StaticResource Icon}" Height="39" Content="&#xE710;" ToolTip="{DynamicResource Ui.ZoomIn}" AutomationProperties.Name="{DynamicResource Ui.ZoomIn}"/>
+      <Button x:Name="Minus" Style="{StaticResource Icon}" Height="39" Content="&#xE738;" ToolTip="{DynamicResource Ui.ZoomOut}" AutomationProperties.Name="{DynamicResource Ui.ZoomOut}"/>
+     </StackPanel>
+    </Border>
+    <Border x:Name="SmallScale" Background="#CF10223A" HorizontalAlignment="Left" VerticalAlignment="Bottom" Padding="10,7" CornerRadius="12" Visibility="Collapsed">
+     <StackPanel MinWidth="56">
+      <TextBlock Text="{Binding Text,ElementName=ScaleLabel}" Foreground="White" FontWeight="SemiBold" FontSize="12"/>
+      <Border Width="{Binding Width,ElementName=ScaleLine}" Height="6" BorderBrush="White" BorderThickness="2,0,2,2" HorizontalAlignment="Left" Margin="0,4,0,0"/>
+     </StackPanel>
+    </Border>
+    <StackPanel x:Name="MapMessages" VerticalAlignment="Bottom" Margin="14,0,74,0">
+     <Button x:Name="MapFolderPrompt" Visibility="Collapsed" Style="{StaticResource Plain}" HorizontalAlignment="Center"
+             Background="#FFF2D8" Foreground="#82400B" Padding="13,7" Margin="0,0,0,8" FontSize="13">
+      <TextBlock x:Name="MapFolderMessage" TextWrapping="Wrap" TextAlignment="Center"/>
+     </Button>
+     <Border x:Name="StatusPanel" Background="#DE14263E" HorizontalAlignment="Center" Padding="15,8" CornerRadius="15" Margin="0,0,0,10">
+      <TextBlock x:Name="Status" Foreground="White" FontSize="13" TextTrimming="CharacterEllipsis" VerticalAlignment="Center"/>
+     </Border>
+     <Border x:Name="Playback" Style="{StaticResource Glass}" Padding="9,7" CornerRadius="17" MaxWidth="850">
+      <DockPanel>
+       <Button x:Name="Play" Content="{DynamicResource Ui.Replay}" Tag="&#xE768;" Style="{StaticResource Link}" Background="{StaticResource Ice}" Width="88"/>
+       <ComboBox DockPanel.Dock="Right" x:Name="Rate" Width="85" ToolTip="{DynamicResource Ui.ReplaySpeed}"/>
+       <TextBlock x:Name="Clock" DockPanel.Dock="Right" Margin="12,0" FontWeight="SemiBold" VerticalAlignment="Center"/>
+       <Slider x:Name="Timeline" Margin="12,0,0,0" VerticalAlignment="Center" IsMoveToPointEnabled="True" ToolTip="{DynamicResource Ui.MissionReplayTime}"/>
+      </DockPanel>
+     </Border>
+    </StackPanel>
+   </Grid>
+   <Grid x:Name="RightStack" Grid.Column="2" Width="438">
+    <Border x:Name="Inspector" Style="{StaticResource Glass}" Padding="17,15,15,15">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="3,0,0,0" x:Name="DetailBar">
+       <Button x:Name="FoldInspector" DockPanel.Dock="Right" Style="{StaticResource Icon}" Content="&#xE76C;" AutomationProperties.Name="{DynamicResource Ui.HidePanel}" ToolTip="{DynamicResource Ui.HidePanel}"/>
+       <StackPanel x:Name="PanelHeading" VerticalAlignment="Center"/>
+      </DockPanel>
+      <StackPanel DockPanel.Dock="Top" x:Name="FixedHead"/>
+      <StackPanel DockPanel.Dock="Bottom" x:Name="FixedFoot"/>
+      <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" x:Name="DetailsScroll" PanningMode="VerticalOnly">
+       <StackPanel x:Name="Details" Margin="0,2,3,0"/>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+    <Border x:Name="LayersPanel" Style="{StaticResource Glass}" Padding="18,16" Visibility="Collapsed">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="3,0,0,6">
+       <Button DockPanel.Dock="Right" x:Name="LayerClose" Style="{StaticResource Icon}" Content="&#xE711;" ToolTip="{DynamicResource Ui.CloseDisplaySettings}" AutomationProperties.Name="{DynamicResource Ui.CloseDisplaySettings}"/>
+       <TextBlock Text="{DynamicResource Ui.Display}" Style="{StaticResource PanelTitle}"/>
+      </DockPanel>
+      <ScrollViewer VerticalScrollBarVisibility="Auto">
+       <StackPanel Margin="0,0,4,0">
+        <DockPanel Margin="0,0,0,3">
+         <Button x:Name="AllTargets" Content="{DynamicResource Ui.ShowAll}" Style="{StaticResource Link}" DockPanel.Dock="Right" ToolTip="{DynamicResource Ui.ShowAllCoalitionsAndTypes}"/>
+         <TextBlock Text="{DynamicResource Ui.Targets}" Style="{StaticResource Section}"/>
+        </DockPanel>
+        <TextBlock Text="{DynamicResource Ui.Coalition}" Style="{StaticResource Hint}"/>
+        <UniformGrid Columns="4" Margin="0,2,0,6">
+         <CheckBox x:Name="TargetRed" Content="{DynamicResource Ui.Red}" Foreground="#D22637" IsChecked="True"/>
+         <CheckBox x:Name="TargetBlue" Content="{DynamicResource Ui.Blue}" Foreground="#0657D6" IsChecked="True"/>
+         <CheckBox x:Name="TargetNeutral" Content="{DynamicResource Ui.Neutral}" IsChecked="True"/>
+         <CheckBox x:Name="TargetCustom" Content="{DynamicResource Ui.Custom}" IsChecked="True"/>
+        </UniformGrid>
+        <TextBlock Text="{DynamicResource Ui.Category}" Style="{StaticResource Hint}"/>
+        <UniformGrid Columns="3" Margin="0,2,0,4">
+         <CheckBox x:Name="TargetAir" Content="{DynamicResource Ui.Planes}" IsChecked="True"/>
+         <CheckBox x:Name="TargetHelo" Content="{DynamicResource Ui.Helos}" IsChecked="True"/>
+         <CheckBox x:Name="TargetShip" Content="{DynamicResource Ui.Ships}" IsChecked="True"/>
+         <CheckBox x:Name="TargetSam" Content="{DynamicResource Ui.AirDefense}" IsChecked="True"/>
+         <CheckBox x:Name="TargetGround" Content="{DynamicResource Ui.Ground}" IsChecked="True"/>
+         <CheckBox x:Name="StaticCheck" Content="{DynamicResource Ui.Statics}" IsChecked="True" ToolTip="{DynamicResource Ui.IncludesBuildingsPlacedInThe}"/>
+        </UniformGrid>
+        <Border Style="{StaticResource Hr}"/>
+        <DockPanel>
+         <CheckBox x:Name="RangeCheck" Content="{DynamicResource Ui.AttackRange}" FontWeight="SemiBold" ToolTip="{DynamicResource Ui.TerrainClipsThe3DSphere}"/>
+         <CheckBox x:Name="RangeSelection" Content="{DynamicResource Ui.PickGroup}" ToolTip="{DynamicResource Ui.EnableRangesInPanMode}" HorizontalAlignment="Right"/>
+        </DockPanel>
+        <TextBlock x:Name="RangePickHint" Style="{StaticResource Hint}" Visibility="Collapsed" TextWrapping="Wrap" Text="{DynamicResource Ui.InPanModeSelectA}"/>
+        <TextBlock x:Name="RangeCategoriesHint" Style="{StaticResource Hint}" Text="{DynamicResource Ui.RangeFiltersRangesOnly}" Margin="3,3,0,0"/>
+        <UniformGrid x:Name="RangeCategories" Columns="3" Margin="0,3,0,3">
+         <CheckBox x:Name="ThreatRed" Content="{DynamicResource Ui.Red}" Foreground="#D22637" IsChecked="True"/>
+         <CheckBox x:Name="ThreatBlue" Content="{DynamicResource Ui.Blue}" Foreground="#0657D6" IsChecked="True"/>
+         <CheckBox x:Name="RangeDraft" Content="{DynamicResource Ui.Staged}" IsChecked="True"/>
+         <CheckBox x:Name="RangeAir" Content="{DynamicResource Ui.Planes}" IsChecked="True"/>
+         <CheckBox x:Name="RangeHelo" Content="{DynamicResource Ui.Helos}" IsChecked="True"/>
+         <CheckBox x:Name="RangeShip" Content="{DynamicResource Ui.Ships}" IsChecked="True"/>
+         <CheckBox x:Name="RangeSam" Content="{DynamicResource Ui.AirDefense}" IsChecked="True"/>
+         <CheckBox x:Name="RangeGround" Content="{DynamicResource Ui.Ground}" IsChecked="True"/>
+        </UniformGrid>
+        <StackPanel x:Name="RangeStyle" Margin="0,1,0,3"/>
+        <TextBlock Style="{StaticResource Hint}" Text="{DynamicResource Ui.DashedAreasShowTerrainMasking}" TextWrapping="Wrap"/>
+        <Border Style="{StaticResource Hr}"/>
+        <TextBlock Text="{DynamicResource Ui.MapStyle}" Style="{StaticResource Section}"/>
+        <ComboBox x:Name="Styles" AutomationProperties.Name="{DynamicResource Ui.MapStyle}"/>
+        <TextBlock Text="{DynamicResource Ui.UTMGridsAppearIn2D}" Style="{StaticResource Hint}"/>
+        <Border Style="{StaticResource Hr}"/>
+        <StackPanel x:Name="SkyOptions">
+         <TextBlock Text="{DynamicResource Ui.Lighting}" Style="{StaticResource Section}"/>
+         <UniformGrid x:Name="LightOptions" Rows="1"/>
+         <Border Style="{StaticResource Hr}"/>
+        </StackPanel>
+        <TextBlock Text="{DynamicResource Ui.MapFeatures}" Style="{StaticResource Section}"/>
+        <UniformGrid Columns="3" Margin="0,0,0,4">
+         <CheckBox x:Name="NameCheck" Content="{DynamicResource Ui.Places}" IsChecked="True"/>
+         <CheckBox x:Name="RoadCheck" Content="{DynamicResource Ui.Roads}" IsChecked="True" ToolTip="{DynamicResource Ui.DCSRoadsStreetsAndTaxiways}"/>
+         <CheckBox x:Name="HouseCheck" Content="{DynamicResource Ui.Buildings}" IsChecked="True"/>
+         <CheckBox x:Name="Spots" Content="{DynamicResource Ui.Elevations}" ToolTip="{DynamicResource Ui.SelectedRidgeAndValleyElevations}"/>
+         <CheckBox x:Name="Bulls" Content="{DynamicResource Ui.Bullseye}" IsChecked="True" ToolTip="{DynamicResource Ui.ShowBothCoalitionsBullseyes}"/>
+        </UniformGrid>
+        <Border Style="{StaticResource Hr}"/>
+        <StackPanel x:Name="WeaponOptions" Visibility="Collapsed">
+         <CheckBox x:Name="HealthCheck" Content="{DynamicResource Ui.UnitHealth}" ToolTip="{DynamicResource Ui.ShowRemainingHealthByMember}"/>
+         <DockPanel Margin="0,5">
+          <CheckBox x:Name="TrailCheck" Content="{DynamicResource Ui.Trails}" VerticalAlignment="Center" ToolTip="{DynamicResource Ui.ShowRecentTracksWithVertical}"/>
+          <ComboBox x:Name="TrailDuration" AutomationProperties.Name="{DynamicResource Ui.TrailLength}" SelectedIndex="2">
+           <ComboBoxItem Content="{DynamicResource Ui.15Sec}" Tag="15"/><ComboBoxItem Content="{DynamicResource Ui.30Sec}" Tag="30"/><ComboBoxItem Content="{DynamicResource Ui.1Min}" Tag="60"/>
+           <ComboBoxItem Content="{DynamicResource Ui.3Min}" Tag="180"/><ComboBoxItem Content="{DynamicResource Ui.5Min}" Tag="300"/><ComboBoxItem Content="{DynamicResource Ui.10Min}" Tag="600"/>
+          </ComboBox>
+         </DockPanel>
+         <CheckBox x:Name="TrailSelected" Content="{DynamicResource Ui.SelectedGroupOnly}"/>
+         <TextBlock Text="{DynamicResource Ui.AirborneWeapons}" Style="{StaticResource Section}"/>
+         <UniformGrid Columns="3">
+          <CheckBox x:Name="ShowMissiles" Content="{DynamicResource Ui.Missiles}" IsChecked="True"/>
+          <CheckBox x:Name="ShowRockets" Content="{DynamicResource Ui.Rockets}"/>
+          <CheckBox x:Name="ShowBombs" Content="{DynamicResource Ui.Bombs}"/>
+         </UniformGrid>
+         <TextBlock x:Name="WeaponHint" Text="{DynamicResource Ui.ClickAWeaponInPan}" Style="{StaticResource Hint}" TextWrapping="Wrap"/>
+         <Border Style="{StaticResource Hr}"/>
+        </StackPanel>
+        <TextBlock Text="{DynamicResource Ui.TerrainDetail}" Style="{StaticResource Section}"/>
+        <UniformGrid Columns="2">
+         <Grid>
+          <CheckBox x:Name="Detail" Content="{DynamicResource Ui.Fine2D}" IsChecked="True" ToolTip="{DynamicResource Ui.Refine2DAfterMovementStops}"/>
+          <ComboBox x:Name="SceneQuality" AutomationProperties.Name="{DynamicResource Ui.3DQuality}" ToolTip="{DynamicResource Ui.ChooseAGPUInSettings}" MinHeight="34"/>
+         </Grid>
+         <Button x:Name="HeightScale" Content="{DynamicResource Ui.TerrainScale1}" ToolTip="{DynamicResource Ui.DisplayOnlyReadingsAndExports}"/>
+         <Button x:Name="Sample" Content="{DynamicResource Ui.Refresh}" ToolTip="{DynamicResource Ui.ReloadAndCacheTerrainFor}"/>
+         <Button x:Name="Dense" Content="{DynamicResource Ui.SampleArea}" ToolTip="{DynamicResource Ui.DownloadHighDensityTerrainTiles}"/>
+        </UniformGrid>
+        <Border Style="{StaticResource Hr}"/>
+        <DockPanel>
+         <Button x:Name="Landscape" Content="{DynamicResource Ui.Relief}" DockPanel.Dock="Right" Style="{StaticResource Link}" Padding="9,3"/>
+         <TextBlock Text="{DynamicResource Ui.QuickViews}" Style="{StaticResource Section}"/>
+        </DockPanel>
+        <UniformGrid Columns="3">
+         <Button x:Name="ResetNorth" Content="{DynamicResource Ui.North}"/><Button x:Name="FrameLayer" Content="{DynamicResource Ui.Fit}"/>
+         <Button x:Name="SeeBulls" Content="{DynamicResource Ui.Bullseye126}"/>
+         <Button x:Name="Explore" Content="{DynamicResource Ui.Valley}" ToolTip="{DynamicResource Ui.CycleThroughCaucasusValleys}"/>
+         <Button x:Name="ShowCity" Content="{DynamicResource Ui.City}" ToolTip="{DynamicResource Ui.CycleThroughUrbanViews}"/>
+         <Button x:Name="ShowWater" Content="{DynamicResource Ui.Water}" ToolTip="{DynamicResource Ui.SwitchBetweenTwoBodiesOf}"/>
+        </UniformGrid>
+        <Border Style="{StaticResource Hr}"/>
+        <TextBlock Text="{DynamicResource Ui.MapData}" Style="{StaticResource Section}"/>
+        <TextBlock x:Name="MapInfo" Foreground="{StaticResource Slate}" TextWrapping="Wrap" FontSize="13" LineHeight="20" Margin="3,1"/>
+        <TextBlock x:Name="PreloadInfo" TextWrapping="Wrap" Foreground="#007960" FontSize="13" Margin="3,5" Visibility="Collapsed"/>
+        <TextBlock x:Name="FinishInfo" Foreground="#2063A8" FontSize="13" TextWrapping="Wrap" Margin="3"/>
+       </StackPanel>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+    <Border x:Name="InstrumentBox" Style="{StaticResource Glass}" Padding="19,15,16,15" Visibility="Collapsed" VerticalAlignment="Top">
+     <DockPanel>
+      <DockPanel DockPanel.Dock="Top" Margin="3,0,0,10">
+       <Button x:Name="InstrumentClose" Content="&#xE711;" DockPanel.Dock="Right" Style="{StaticResource Icon}" ToolTip="{DynamicResource Ui.CloseEsc}" AutomationProperties.Name="{DynamicResource Ui.CloseInfo}"/>
+       <Button x:Name="CopyReport" DockPanel.Dock="Right" Style="{StaticResource Link}" Margin="4,0,8,0" Content="{DynamicResource Ui.Copy}" Tag="&#xE8C8;" ToolTip="{DynamicResource Ui.CopyFullReport}"/>
+       <TextBlock x:Name="InstrumentTitle" Style="{StaticResource PanelTitle}" FontSize="19"/>
+      </DockPanel>
+      <DockPanel x:Name="RangeControls" DockPanel.Dock="Top" Margin="0,4,0,8">
+       <UniformGrid Rows="1" DockPanel.Dock="Top" Margin="0,0,0,5">
+        <Button x:Name="RangeFree" Content="{DynamicResource Ui.TwoPoints}"/><Button x:Name="RangeBlue" Content="{DynamicResource Ui.BlueBullseye}"/><Button x:Name="RangeRed" Content="{DynamicResource Ui.RedBullseye}"/>
+       </UniformGrid>
+       <UniformGrid Rows="1">
+        <Button x:Name="RangeUndo" Content="{DynamicResource Ui.Undo}" Tag="&#xE7A7;"/><Button x:Name="RangeClear" Content="{DynamicResource Ui.Clear}"/>
+        <Button x:Name="RangeFit" Content="{DynamicResource Ui.FitAll}" Tag="&#xE9A6;"/>
+       </UniformGrid>
+      </DockPanel>
+      <ScrollViewer x:Name="InstrumentScroll" VerticalScrollBarVisibility="Auto" Margin="1,4,0,3">
+       <d:InstrumentReport x:Name="InstrumentText" Margin="0,0,4,4"/>
+      </ScrollViewer>
+     </DockPanel>
+    </Border>
+   </Grid>
+  </Grid>
+  <Grid VerticalAlignment="Bottom" Height="73" Margin="18,0,18,14" x:Name="BottomBar">
+   <Border x:Name="Coordinates" HorizontalAlignment="Left" VerticalAlignment="Center" Background="#DF102238" CornerRadius="16" Padding="10,4" Width="424">
+    <DockPanel>
+     <StackPanel DockPanel.Dock="Left" Width="88" x:Name="ScaleArea" VerticalAlignment="Center" Margin="0,0,10,0">
+      <TextBlock x:Name="ScaleLabel" FontWeight="SemiBold" Foreground="White" FontSize="13"/>
+      <Border x:Name="ScaleLine" Width="70" Height="6" BorderBrush="White" BorderThickness="2,0,2,2" HorizontalAlignment="Left" Margin="0,6,0,1"/>
+     </StackPanel>
+     <Border Style="{StaticResource Divider}" x:Name="CoordDivider" Height="32" Margin="0,0,12,0" Background="#50FFFFFF"/>
+     <Viewbox Stretch="Uniform" StretchDirection="DownOnly" HorizontalAlignment="Left" VerticalAlignment="Center">
+      <StackPanel>
+       <TextBlock x:Name="MouseInfo" Foreground="White" FontSize="13"/>
+       <TextBlock x:Name="MousePrecise" Visibility="Collapsed" Foreground="#C9EDFF" FontSize="12.5"/>
+       <TextBlock x:Name="MouseWhole" Visibility="Collapsed" Foreground="#C9EDFF" FontSize="12.5"/>
+       <TextBlock x:Name="RangeHover" Visibility="Collapsed" Foreground="#FFDF77" FontSize="13" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" MaxWidth="283"/>
+       <TextBlock x:Name="MouseGrid" Foreground="#D6E4FA" FontSize="12"/>
+      </StackPanel>
+     </Viewbox>
+    </DockPanel>
+   </Border>
+   <Border x:Name="DockBar" Style="{StaticResource Glass}" HorizontalAlignment="Center" Padding="5" Width="505">
+    <UniformGrid Rows="1">
+     <Button x:Name="PanBtn" Style="{StaticResource Tool}" Tag="&#xE7C2;" Content="{DynamicResource Ui.Pan}" ToolTip="{DynamicResource Ui.ExitTheCurrentToolAnd}"/>
+     <Button x:Name="FrameBtn" Style="{StaticResource Tool}" Tag="&#xE9A6;" Content="{DynamicResource Ui.Fit}" ToolTip="{DynamicResource Ui.ShowSelectedRoutesOrAll}"/>
+     <Button x:Name="RangeBtn" Style="{StaticResource Tool}" Tag="&#xEB3C;" Content="{DynamicResource Ui.Measure}" ToolTip="{DynamicResource Ui.ClickMapPointsOrUnits}"/>
+     <Button x:Name="ProfileBtn" Style="{StaticResource Tool}" Tag="&#xE9D2;" Content="{DynamicResource Ui.Profile}" ToolTip="{DynamicResource Ui.ChooseTwoPointsToSee}"/>
+     <Button x:Name="LayerBtn" Style="{StaticResource Tool}" Tag="&#xE81E;" Content="{DynamicResource Ui.Display}"/>
+     <Button x:Name="FlatBtn" Style="{StaticResource Tool}" Tag="&#xE800;" Content="2D"/>
+     <Button x:Name="DepthBtn" Style="{StaticResource Tool}" Tag="&#xF158;" Content="3D"/>
+    </UniformGrid>
+   </Border>
+   <Border HorizontalAlignment="Right" VerticalAlignment="Center" Background="#D113263B" CornerRadius="13" Padding="13,8" x:Name="BadgePanel">
+    <StackPanel>
+     <TextBlock x:Name="ServerInfo" TextTrimming="CharacterEllipsis" MaxWidth="300" Foreground="#B6F4DE" Visibility="Collapsed" FontSize="12"/>
+     <TextBlock x:Name="Badge" Foreground="#E5ECF7" HorizontalAlignment="Right" FontSize="12" TextTrimming="CharacterEllipsis"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Border x:Name="ModeFly" Style="{StaticResource Glass}" Padding="9" Width="225" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="95,79,0,0" Visibility="Collapsed">
+   <StackPanel>
+    <Button x:Name="KneeTab" Style="{StaticResource Strip}" Tag="&#xE8A1;" Content="{DynamicResource Ui.Kneeboard}"/>
+    <Button x:Name="ServerTab" Style="{StaticResource Strip}" Tag="&#xE774;" Content="{DynamicResource Ui.Director}"/>
+    <Border Style="{StaticResource Hr}"/>
+    <Button x:Name="MenuOpen" Style="{StaticResource Plain}" Tag="&#xE8B7;" Content="{DynamicResource Ui.OpenMission}"/>
+    <Button x:Name="MenuRemote" Style="{StaticResource Plain}" Tag="&#xE774;" Visibility="Collapsed"/>
+    <Button x:Name="MenuSettings" Style="{StaticResource Plain}" Tag="&#xE713;" Content="{DynamicResource Ui.Settings}"/>
+   </StackPanel>
+  </Border>
+  <Grid x:Name="TheatreLoading" Background="#66102439" Visibility="Collapsed" Panel.ZIndex="300">
+   <Border Background="White" Padding="24,20" CornerRadius="16" Width="410" HorizontalAlignment="Center" VerticalAlignment="Center">
+    <StackPanel>
+     <TextBlock x:Name="TheatreName" FontSize="18" FontWeight="SemiBold" TextWrapping="Wrap"/>
+     <TextBlock x:Name="TheatreStage" Margin="0,8,0,12" Foreground="{StaticResource Slate}" TextWrapping="Wrap"/>
+     <ProgressBar x:Name="TheatreProgress" Height="6" Maximum="100" Foreground="{StaticResource Blue}"/>
+     <Button x:Name="TheatreSkip" Margin="0,16,0,0" HorizontalAlignment="Right" Padding="14,5"/>
+    </StackPanel>
+   </Border>
+  </Grid>
+  <Border x:Name="Shade" Background="#7B0E1E32" Visibility="Collapsed" Panel.ZIndex="301"/>
+ </Grid>
+</Window>

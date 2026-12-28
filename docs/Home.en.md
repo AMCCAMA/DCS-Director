@@ -10,15 +10,21 @@
 
 ## Kneeboard
 
-**Plan routes around unit attack ranges.** Import a DCS mission and overlay estimated attack ranges and terrain masking for units with [available range data](Install.en.md#data). Replay the route over 3D terrain to see which legs enter the coverage area, then adjust waypoints, altitude and speed.
+**Plan routes around unit attack ranges.** Import a DCS mission and overlay estimated attack ranges and terrain masking for units with [available range data](Install.en.md#data). [Replay the route](media/en/route.gif) over 3D terrain to see which legs enter the coverage area, then adjust waypoints, altitude and speed.
 
-![Kneeboard route replay along the Batumi coast](media/en/route.gif)
+<p align="center"><a href="media/en/range.gif"><img src="media/en/range.gif" width="100%" alt="Turn on estimated ranges and terrain masking, then replay the route"></a></p>
 
-**Customize weapon loadouts and radio presets.** Editions with an [aircraft station catalog](Install.en.md#data) let you select weapons for each hardpoint. Edit channel frequencies, modulation and names for one aircraft, or apply the same presets to every aircraft of that type in the group.
+**Customize weapon loadouts.** With an [aircraft station catalog](Install.en.md#data), choose weapons, pods or external tanks for each hardpoint and check the combined weight.
+
+<p align="center"><a href="media/en/loadout.gif"><img src="media/en/loadout.gif" width="620" alt="Configure practice stores, a fuel tank and a pod on a sample trainer, then apply the loadout"></a></p>
+
+**Edit radio presets.** Set frequencies, modulation and channel names for tower, flight and ground communications. Apply the same presets to other aircraft of the same type in the group.
+
+<p align="center"><a href="media/en/radio.gif"><img src="media/en/radio.gif" width="620" alt="Change the flight frequency and add a ground channel"></a></p>
 
 **Export a kneeboard for each group.** Combine route maps, waypoint tables, loadout diagrams, radio channels, airfields and support flights in one briefing. Export a PDF or PNG pages, or write the pages directly into a mission copy. Attack ranges appear only on the planning map.
 
-<p align="center"><a href="media/en/export.jpg"><img src="media/en/export.jpg" width="660" alt="Kneeboard page preview and group selection"></a></p>
+<p align="center"><a href="media/en/export.gif"><img src="media/en/export.gif" width="660" alt="Preview the route, waypoint table, loadout and radio pages, then export a PDF"></a></p>
 
 <a id="director"></a>
 
@@ -26,12 +32,16 @@
 
 **Place units during a live mission.** Add planes, helicopters and ground units directly on the map. You can also stage several AI groups in advance, set their positions, headings and routes, then deploy them when reinforcements are due.
 
-![Director showing six simulated groups and their flight trails](media/en/trails.gif)
+<p align="center"><a href="media/en/deploy.gif"><img src="media/en/deploy.gif" width="100%" alt="Stage and deploy two helicopter groups in a simulated mission"></a></p>
 
 **Mark locations with smoke.** Pick a point on the map and mark a rendezvous or landing zone with white, green or red smoke. For a timed smoke plume, choose its size and duration.
 
+<p align="center"><a href="media/en/smoke.gif"><img src="media/en/smoke.gif" width="100%" alt="Pick a location, select green smoke and see the simulated host response"></a></p>
+
 **Send live messages to a specific group.** Select the recipient group on the map and send instructions or route changes directly to its crews. Include a location or a unit’s latest coordinates and elevation, and choose how long the message stays on screen.
+
+<p align="center"><a href="media/en/message.gif"><img src="media/en/message.gif" width="100%" alt="Choose Aster 01, attach rendezvous coordinates and send a group message to the simulated host"></a></p>
 
 **Follow the action together.** Track flight trails in 2D and 3D and check speed, altitude and remaining fuel. Invited teammates can follow the same mission remotely and share control when the host grants permission.
 
-[![Unit filters, reference ranges and terrain in Director](media/en/display.jpg)](media/en/display.jpg)
+<p align="center"><a href="media/en/trails.gif"><img src="media/en/trails.gif" width="49%" alt="Follow airborne groups and their trails"></a> <a href="media/en/display.jpg"><img src="media/en/display.jpg" width="49%" alt="Filter units and inspect range overlays"></a></p>

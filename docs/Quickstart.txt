@@ -1,4 +1,4 @@
-DCS导演控制台 V1.045 快速上手  |  Windows x64
+DCS导演控制台 V1.046 快速上手  |  Windows x64
 
 图解安装与使用说明见 docs\Install.zh-CN.md 和 docs\Guide.zh-CN.md。
 For illustrated instructions, open docs\Install.en.md and docs\Guide.en.md.
@@ -12,7 +12,7 @@ For illustrated instructions, open docs\Install.en.md and docs\Guide.en.md.
 2. 免安装版请将 -win-x64.zip 完整解压到新文件夹，双击 DCS导演控制台.exe。
    移动程序时请保留整个文件夹。
 3. 首次使用先选择含 Mods\terrains 的 DCS 安装目录，核对列表里的战区并点击「确认并继续」。不要选择 Saved Games。远程连接时也需读取本机战区才能显示建筑、道路和河流。
-4. 点击设置，在标题旁确认版本号为 V1.045。如果仍是旧版本，请检查桌面快捷方式是否指向旧目录。
+4. 点击设置，在标题旁确认版本号为 V1.046。如果仍是旧版本，请检查桌面快捷方式是否指向旧目录。
 5. 点击左上角图标查看当前版本。
 
 二、查看地图和制作膝板

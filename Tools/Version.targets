@@ -33,7 +33,7 @@
                 var source=new StringBuilder();
                 var local=new StringBuilder();
                 var docs=new System.Collections.Generic.Dictionary<string,string>();
-                var label=new Regex(@"(?<=DCS导演控制台 )V\d+\.\d{3}|(?<=确认版本号为 )V\d+\.\d{3}|V\d+\.\d{3}(?= 使用 Scripts\\Hooks)");
+                var label=new Regex(@"(?<=DCS Director )V\d+\.\d{3}|(?<=确认版本号为 )V\d+\.\d{3}|V\d+\.\d{3}(?= 使用 Scripts\\Hooks)");
                 using(var sha=SHA256.Create())
                 {
                     foreach(var item in Files.OrderBy(f=>f.ItemSpec,StringComparer.Ordinal))

@@ -1364,7 +1364,6 @@ internal static partial class Ui
         [" · 影像不可用"] = " · Imagery unavailable",
         [" · 影像不完整"] = " · Partial imagery",
         ["海拔高度"] = "Altitude",
-        ["DCS导演控制台"] = "DCS Director",
         ["白天"] = "Day",
         ["晨曦"] = "Dawn",
         ["月夜"] = "Night",

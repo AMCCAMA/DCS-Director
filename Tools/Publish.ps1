@@ -9,7 +9,7 @@ $version=$props.InformationalVersion
 $name=$props.AssemblyName
 if($version -notmatch '^V\d+\.\d{3}$'){throw 'Expected a release label like V1.003.'}
 $out=Join-Path $PWD "Delivery\$name $version"
-$archive=Join-Path $PWD "Delivery\$name-$version-win-x64.zip"
+$archive=Join-Path $PWD "Delivery\$($name.Replace(' ','-'))-$version-win-x64.zip"
 if($StagingDirectory){ $out=[IO.Path]::GetFullPath($StagingDirectory) }
 if((!$StagingDirectory -and (Test-Path -LiteralPath $archive)) -or (Test-Path -LiteralPath $out)){throw 'Release output already exists. Use a new version.'}
 $properties = @()
@@ -37,5 +37,5 @@ if($BrandDirectory){
     foreach($file in $art){ Copy-Item -LiteralPath (Join-Path $brand $file) -Destination "$out\Assets" }
 }
 if($StagingDirectory){return}
-[IO.Compression.ZipFile]::CreateFromDirectory($out,$archive,[IO.Compression.CompressionLevel]::Optimal,$true)
+[IO.Compression.ZipFile]::CreateFromDirectory($out,$archive,[IO.Compression.CompressionLevel]::Optimal,$false)
 Get-FileHash -LiteralPath $archive | Format-List

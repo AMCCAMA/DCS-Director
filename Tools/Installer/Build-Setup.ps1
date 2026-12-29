@@ -24,7 +24,7 @@ if($PayloadDirectory){
 $binary=Get-Item -LiteralPath "$portable\$name.exe"
 $actualVersion=$binary.VersionInfo.ProductVersion.Trim()
 if($actualVersion -ne $release -and !($TestVersion -and $actualVersion -eq $TestVersion)){throw 'Wrong application release'}
-foreach($file in @("$name.dll", "$name 快速上手.txt","LICENSE","docs\THIRD-PARTY-NOTICES.txt","Bridge\SkyDirectorHook.lua","Bridge\Mission.lua","Bridge\Catalog.lua","coreclr.dll","PresentationFramework.dll")){
+foreach($file in @("$name.dll", "$name Quickstart.txt","LICENSE","docs\THIRD-PARTY-NOTICES.txt","Bridge\SkyDirectorHook.lua","Bridge\Mission.lua","Bridge\Catalog.lua","coreclr.dll","PresentationFramework.dll")){
     if(!(Test-Path -LiteralPath "$portable\$file" -PathType Leaf)){throw "Missing $file"}
 }
 if (!$TestVersion) {
@@ -36,7 +36,8 @@ if($TestVersion){
     if(!$dest.StartsWith($sandbox,[StringComparison]::OrdinalIgnoreCase)){throw 'Test version builds must stay in artifacts'}
     $release=$TestVersion
 }
-$setup=Join-Path $dest "$name-$release-Setup-x64.exe"
+$baseName=$name.Replace(' ','-')
+$setup=Join-Path $dest "$baseName-$release-Setup-x64.exe"
 if(Test-Path -LiteralPath $setup){throw "Existing release $setup"}
 if(!(Test-Path -LiteralPath $Compiler -PathType Leaf)){throw 'Specify -Compiler pointing to Inno Setup 6.7.4 ISCC.exe'}
 $flags = @()
@@ -50,7 +51,7 @@ $subFiles = Get-ChildItem -LiteralPath $portable -Recurse -File | Where-Object {
 } | ForEach-Object { $_.FullName.Substring($portable.Length).TrimStart('\') }
 if ($subFiles -match "'") { throw "Invalid quote in payload path" }
 $protectedPaths = ($subFiles -join '|')+'|'
-& $Compiler /Q @flags "/DProtectedPaths=$protectedPaths" "/DAppName=$name" "/DPayloadHash=$((Get-FileHash -LiteralPath $binary.FullName).Hash)" "/DAppRelease=$release" "/DBinaryVersion=$($binary.VersionInfo.FileVersion)" "/DReleaseDir=$portable" "/DOutputDirPath=$dest" "$PSScriptRoot\Polaris.iss"
+& $Compiler /Q @flags "/DProtectedPaths=$protectedPaths" "/DAppName=$name" "/DBaseName=$baseName" "/DPayloadHash=$((Get-FileHash -LiteralPath $binary.FullName).Hash)" "/DAppRelease=$release" "/DBinaryVersion=$($binary.VersionInfo.FileVersion)" "/DReleaseDir=$portable" "/DOutputDirPath=$dest" "$PSScriptRoot\Polaris.iss"
 if($LASTEXITCODE -ne 0){throw 'Inno Setup compilation failed'}
 if((Get-Item -LiteralPath $setup).VersionInfo.ProductVersion.Trim() -ne $release){throw 'Setup metadata mismatch'}
 Get-FileHash -LiteralPath $setup

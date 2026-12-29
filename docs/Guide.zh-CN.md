@@ -1,4 +1,4 @@
-# DCS导演控制台 V1.049
+# DCS Director V1.049
 
 [项目首页](../README.md)　/　[安装指南](Install.zh-CN.md)　/　**使用手册**　·　[English](Guide.en.md)
 

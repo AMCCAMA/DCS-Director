@@ -16,8 +16,10 @@ VersionInfoVersion={#BinaryVersion}
 VersionInfoProductVersion={#BinaryVersion}
 VersionInfoTextVersion={#AppRelease}
 VersionInfoProductTextVersion={#AppRelease}
-VersionInfoDescription={#AppName} {#AppRelease} 安装程序
-DefaultDirName={localappdata}\Programs\{#AppName}
+VersionInfoDescription={#AppName} {#AppRelease} Setup
+UsePreviousAppDir=no
+UsePreviousGroup=no
+DefaultDirName={code:DefaultFolder}
 DefaultGroupName={#AppName}
 PrivilegesRequired=lowest
 ArchitecturesAllowed=x64compatible
@@ -40,7 +42,7 @@ SetupIconFile={#ReleaseDir}\Assets\director.ico
 UninstallDisplayIcon={app}\{#MainExe}
 UninstallDisplayName={#AppName} {#AppRelease}
 OutputDir={#OutputDirPath}
-OutputBaseFilename={#AppName}-{#AppRelease}-Setup-x64
+OutputBaseFilename={#BaseName}-{#AppRelease}-Setup-x64
 DisableWelcomePage=no
 DisableDirPage=no
 DisableProgramGroupPage=yes
@@ -95,7 +97,7 @@ Name: "desktopicon"; Description: "在桌面创建快捷方式"; GroupDescriptio
 
 [Icons]
 Name: "{group}\{#AppName}"; Filename: "{app}\{#MainExe}"; WorkingDir: "{app}"
-Name: "{group}\快速上手"; Filename: "{app}\{#AppName} 快速上手.txt"; WorkingDir: "{app}"
+Name: "{group}\Quickstart"; Filename: "{app}\{#AppName} Quickstart.txt"; WorkingDir: "{app}"
 Name: "{userdesktop}\{#AppName}"; Filename: "{app}\{#MainExe}"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
@@ -104,6 +106,28 @@ Filename: "{app}\{#MainExe}"; Description: "启动 {#AppName}"; WorkingDir: "{ap
 [Code]
 const
   InstalledKey = 'Software\Microsoft\Windows\CurrentVersion\Uninstall\{0B7907AF-EA86-4645-8371-1581C55DA6C7}_is1';
+
+  LegacyName = 'DCS导演控制台';
+
+var
+  LegacyFolder, LegacyHash, MovedTo: String;
+  UpgradeComplete: Boolean;
+
+function ReplacementFolder(const Previous: String): String;
+begin
+  Result := RemoveBackslashUnlessRoot(Previous);
+  if CompareText(ExtractFileName(Result), LegacyName) = 0 then
+    Result := AddBackslash(ExtractFileDir(Result)) + '{#AppName}';
+end;
+
+function DefaultFolder(Param: String): String;
+var Previous: String;
+begin
+  Result := ExpandConstant('{localappdata}\Programs\{#AppName}');
+  if RegQueryStringValue(HKCU, InstalledKey, 'InstallLocation', Previous) and
+     (Previous <> '') and DirExists(Previous) then
+    Result := ReplacementFolder(Previous);
+end;
 
 function VersionRank(Value: String): Integer;
 var Delim: Integer;
@@ -149,6 +173,15 @@ begin
   end;
 end;
 
+function IsLegacyInstall(const Folder: String): Boolean;
+var Expected, FileName: String;
+begin
+  FileName := Folder + LegacyName + '.exe';
+  Result := FileExists(FileName) and
+    RegQueryStringValue(HKCU, InstalledKey, 'PolarisExecutableHash', Expected) and
+    (CompareText(GetSHA256OfFile(FileName), Expected) = 0);
+end;
+
 function CheckDestination: String;
 var
   PreviousFolder, Folder, MainFile, Hash, Filename, UninstallString: String;
@@ -157,18 +190,36 @@ var
   Handle: Integer;
 begin
   Result := '';
+  LegacyFolder := '';
+  LegacyHash := '';
   Folder := AddBackslash(WizardDirValue);
-  MainFile := Folder + '{#MainExe}';
-  HasApp := FileExists(MainFile);
-  Registered := RegQueryStringValue(HKCU, InstalledKey, 'InstallLocation', PreviousFolder) and (PreviousFolder <> '');
+  Registered := RegQueryStringValue(HKCU, InstalledKey, 'InstallLocation', PreviousFolder) and
+    (PreviousFolder <> '') and DirExists(PreviousFolder);
   if Registered and (CompareText(AddBackslash(PreviousFolder), Folder) <> 0) then begin
-    if DirExists(PreviousFolder) then begin
-      Result := '已安装的程序位于 ' + PreviousFolder + '。请使用原目录更新，如需更换目录，请先卸载原程序。';
+    if (CompareText(AddBackslash(ReplacementFolder(PreviousFolder)), Folder) <> 0) or
+       not IsLegacyInstall(AddBackslash(PreviousFolder)) then begin
+      Result := '已安装的程序位于 ' + PreviousFolder + '。请使用建议的目录更新，如需更换目录，请先卸载原程序。';
       Exit;
     end;
-    Registered := False;
+    if DirExists(Folder) or FileExists(WizardDirValue) then begin
+      Result := '英文安装目录已存在。请先移开该目录，避免合并两个版本。';
+      Exit;
+    end;
+    Folder := AddBackslash(PreviousFolder);
   end;
   if not DirExists(Folder) then Exit;
+  MainFile := Folder + '{#MainExe}';
+  if Registered and IsLegacyInstall(Folder) then begin
+    if FileExists(MainFile) or FileExists(Folder + '{#AppName}.dll') or
+       FileExists(Folder + '{#AppName}.deps.json') or FileExists(Folder + '{#AppName}.runtimeconfig.json') or
+       FileExists(Folder + '{#AppName} Quickstart.txt') then begin
+      Result := '旧目录中已有同名英文文件。请先将其移出安装目录。';
+      Exit;
+    end;
+    LegacyFolder := Folder;
+    MainFile := Folder + LegacyName + '.exe';
+  end;
+  HasApp := FileExists(MainFile);
   if not (Registered or HasApp) then begin
     Filename := ConflictingFile(Folder);
     if Filename <> '' then begin
@@ -189,7 +240,7 @@ begin
               Exit;
             end;
           end else if (ExtractFileExt(Filename) = '.exe') and
-                (CompareText(Filename, '{#MainExe}') <> 0) and
+                (CompareText(Filename, ExtractFileName(MainFile)) <> 0) and
                 not ((Registered or HasApp) and (Filename = 'createdump.exe')) then begin
             Result := '该目录包含其他程序 ' + F.Name + '。请选择单独的文件夹。';
             Exit;
@@ -215,6 +266,7 @@ begin
     end;
     ReleaseFile(Handle);
     Hash := GetSHA256OfFile(MainFile);
+    if LegacyFolder <> '' then LegacyHash := Hash;
     if (CompareText(Hash,'{#PayloadHash}') <> 0) and
        (CompareText(Hash,'95DBA5B3C4075096ACC166B1FF220252F4E3A404A6CA7EBB7148EC01D544CC0E') <> 0) and
        not (Registered and RegQueryStringValue(HKCU, InstalledKey, 'PolarisExecutableHash', Filename) and
@@ -230,16 +282,74 @@ end;
 
 function PrepareToInstall(var NeedsRestart: Boolean): String;
 begin
-  Result := CheckDestination;
-  if CheckForMutexes('Local\Polaris.DCSDirector.Singleton.v1') then
+  if CheckForMutexes('Local\Polaris.DCSDirector.Singleton.v1') then begin
     Result := '请先退出 {#AppName}，再继续安装。';
-  if Result <> '' then Log('Blocked: ' + Result);
+    Exit;
+  end;
+  Result := CheckDestination;
+  if Result <> '' then begin
+    Log('Blocked: ' + Result);
+    Exit;
+  end;
+  if (LegacyFolder <> '') and (CompareText(LegacyFolder, AddBackslash(WizardDirValue)) <> 0) then begin
+    if not RenameFile(RemoveBackslash(LegacyFolder), WizardDirValue) then begin
+      Result := '无法更新安装目录名称。请关闭占用该目录的程序后重试。';
+      Exit;
+    end;
+    MovedTo := WizardDirValue;
+  end;
+end;
+
+procedure RemoveOldLink(const Path, Target: String);
+var Shell, Link: Variant;
+begin
+  if not FileExists(Path) then Exit;
+  try
+    Shell := CreateOleObject('WScript.Shell');
+    Link := Shell.CreateShortcut(Path);
+    if CompareText(Link.TargetPath, Target) = 0 then DeleteFile(Path);
+  except
+    Log('Could not inspect old shortcut: ' + Path);
+  end;
+end;
+
+procedure FinishRename;
+var Base, OldTarget, GroupPath, GuideHash: String;
+begin
+  Base := ExpandConstant('{app}\') + LegacyName;
+  if (LegacyHash = '') or not FileExists(Base + '.exe') or
+     (CompareText(GetSHA256OfFile(Base + '.exe'), LegacyHash) <> 0) then Exit;
+  OldTarget := LegacyFolder + LegacyName;
+  GroupPath := ExpandConstant('{userprograms}\') + LegacyName;
+  RemoveOldLink(ExpandConstant('{userdesktop}\') + LegacyName + '.lnk', OldTarget + '.exe');
+  RemoveOldLink(GroupPath + '\' + LegacyName + '.lnk', OldTarget + '.exe');
+  RemoveOldLink(GroupPath + '\快速上手.lnk', OldTarget + ' 快速上手.txt');
+  RemoveDir(GroupPath);
+  DeleteFile(Base + '.exe');
+  DeleteFile(Base + '.dll');
+  DeleteFile(Base + '.deps.json');
+  DeleteFile(Base + '.runtimeconfig.json');
+  if FileExists(Base + ' 快速上手.txt') then begin
+    GuideHash := Lowercase(GetSHA256OfFile(Base + ' 快速上手.txt'));
+    if (GuideHash = '6667841b713b8a9d24b8fb3b2aa0a44d8d5e0793ec7b6641730a773eaab27a93') or
+       (GuideHash = '2d349811c185266489ce9f17ea411b671e54c64fdb554a8f8cb827269451e305') then
+      DeleteFile(Base + ' 快速上手.txt');
+  end;
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);
 begin
-  if CurStep = ssPostInstall then
+  if CurStep = ssPostInstall then begin
+    UpgradeComplete := True;
+    if LegacyFolder <> '' then FinishRename;
     RegWriteStringValue(HKCU, InstalledKey, 'PolarisExecutableHash', '{#PayloadHash}');
+  end;
+end;
+
+procedure DeinitializeSetup;
+begin
+  if not UpgradeComplete and (MovedTo <> '') and not DirExists(LegacyFolder) then
+    if not RenameFile(MovedTo, RemoveBackslash(LegacyFolder)) then Log('Could not restore previous folder');
 end;
 
 procedure InitializeWizard;

@@ -5,7 +5,7 @@ namespace Director;
 // Reading a path does not require the WPF application or its startup code.
 internal static class DirectorInfo
 {
-    public const string DisplayName = "DCS导演控制台";
+    public const string DisplayName = "DCS Director";
     public static string DisplayVersion { get; } =
         typeof(DirectorInfo).Assembly.GetCustomAttribute<AssemblyInformationalVersionAttribute>()!.InformationalVersion;
     public static string Assets { get; } = Path.Combine(AppContext.BaseDirectory, "Assets");

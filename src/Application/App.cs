@@ -1,7 +1,7 @@
 namespace Director;
 public partial class App : Application
 {
-    public static string DisplayName => Ui.T(DirectorInfo.DisplayName);
+    public static string DisplayName => DirectorInfo.DisplayName;
     public static string DisplayVersion => DirectorInfo.DisplayVersion;
     public static string Assets => DirectorInfo.Assets;
     public static string Local => DirectorInfo.Local;

@@ -7,7 +7,7 @@ Open **Assets** on the [latest release](https://github.com/AMCCAMA/DCS-Director/
 | Edition | File ending | Launch from |
 | --- | --- | --- |
 | [EXE installer](#setup) | `-Setup-x64.exe` | Start menu or desktop shortcut |
-| [Portable ZIP](#portable) | `-win-x64.zip` | `DCS导演控制台.exe` in the extracted folder |
+| [Portable ZIP](#portable) | `-win-x64.zip` | `DCS Director.exe` in the extracted folder |
 
 <a id="setup"></a>
 
@@ -16,14 +16,14 @@ Open **Assets** on the [latest release](https://github.com/AMCCAMA/DCS-Director/
 1. Run the installer and select **下一步** (Next).
 2. Under **安装位置** (Location), keep the default folder or choose a folder for the current Windows user.
 3. Under **快捷方式** (Shortcuts), choose whether to add a desktop shortcut. Check the destination and click **安装** (Install).
-4. Leave **启动 DCS导演控制台** (Launch) checked and click **完成** (Finish). Continue to [first launch](#first).
+4. Leave **启动 DCS Director** (Launch) checked and click **完成** (Finish). Continue to [first launch](#first).
 
 <a id="portable"></a>
 
 ## 2. Portable ZIP
 
 1. Right-click the file ending in `-win-x64.zip`, select **Extract All** and choose a new writable folder.
-2. Open the extracted folder. Find **DCS导演控制台.exe** alongside the `Assets`, `Bridge` and `docs` folders and the DLL files.
+2. Open the extracted folder. Find **DCS Director.exe** alongside the `Assets`, `Bridge` and `docs` folders and the DLL files.
 3. Double-click the executable. Keep all files together when moving the app. Running inside the archive or moving only the EXE can leave required files behind.
 
 <a id="first"></a>
@@ -80,6 +80,6 @@ Check that the required DCS theater is installed on each computer, including rem
 
 ## Update or remove
 
-- **Installer**　Save projects, exit the app and run the new installer. To uninstall, find DCS导演控制台 under Apps in Windows Settings.
+- **Installer**　Save projects, exit the app and run the new installer. If the installation uses the original Chinese folder name, the installer renames that folder to DCS Director and keeps your files inside it. To uninstall, find DCS Director under Apps in Windows Settings.
 - **Portable**　Extract the new version into a fresh folder. Confirm you can open your projects and move personal files out before removing the old folder.
 - **Host plugin**　Only the host needs this step. Stop DCS and check the correct profile under **Folders & host plugin** after an update. Host scripts and personal settings live outside the app folder.

@@ -19,7 +19,7 @@ try {
         $Matches[1]
     }
     $illustrations = @('docs/media/director.svg') + @(foreach ($locale in 'zh','en') {
-        foreach ($file in 'setup.svg','folder.png','kneeboard.jpg','director.jpg','display.jpg','export.jpg','route.gif','trails.gif','range.gif','loadout.gif','radio.gif','export.gif','deploy.webp','smoke.webp','message.webp') {
+        foreach ($file in 'setup.svg','folder.png','kneeboard.jpg','director.jpg','display.jpg','export.jpg','route.gif','trails.gif','range.gif','loadout.gif','radio.gif','export.webp','deploy.webp','smoke.webp','message.webp') {
             "docs/media/$locale/$file"
         }
     })

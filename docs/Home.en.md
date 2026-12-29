@@ -22,9 +22,9 @@
 
 <p align="center"><a href="media/en/radio.gif"><img src="media/en/radio.gif" width="620" alt="Change the flight frequency and add a ground channel"></a></p>
 
-**Export a kneeboard for each group.** Combine route maps, waypoint tables, loadout diagrams, radio channels, airfields and support flights in one briefing. Export a PDF or PNG pages, or write the pages directly into a mission copy. Attack ranges appear only on the planning map.
+**Take your kneeboard into the cockpit.** Save a mission copy with a kneeboard for each group. In DCS World, follow the route on the map, check the waypoint table, then turn the page to review each station’s loadout and look up radio presets. You can also include airfields and support flights or export PDF and PNG files. Attack ranges appear only on the planning map.
 
-<p align="center"><a href="media/en/export.gif"><img src="media/en/export.gif" width="660" alt="Preview the route, waypoint table, loadout and radio pages, then export a PDF"></a></p>
+<p align="center"><a href="media/en/export.webp"><img src="media/en/export.webp" width="100%" alt="Write the Aster 01 kneeboard to a mission copy, then open it in the DCS Su-25T cockpit and flip through the route, waypoints, loadout and radio presets"></a></p>
 
 <a id="director"></a>
 

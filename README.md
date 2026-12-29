@@ -22,9 +22,9 @@
 
 <p align="center"><a href="docs/media/zh/radio.gif"><img src="docs/media/zh/radio.gif" width="620" alt="修改编组频率，新增地面联络频道并保存"></a></p>
 
-**按编组导出膝板。** 将航线图、航路表、挂载图、无线电频道表、起降场和支援机资料整理成座舱页面，导出为 PDF 或 PNG，或直接写入任务副本。攻击范围仅在规划地图上显示。
+**把膝板带进座舱。** 按编组将膝板写入任务副本。在 DCS World 中打开膝板，对照航线图和航路表检查航点，翻页核对各挂点的武器，再查找无线电频道。还可加入起降场和支援机资料，或导出 PDF 和 PNG。攻击范围仅在规划地图上显示。
 
-<p align="center"><a href="docs/media/zh/export.gif"><img src="docs/media/zh/export.gif" width="660" alt="预览航线图、航路表、挂载图和无线电表，导出四页 PDF"></a></p>
+<p align="center"><a href="docs/media/zh/export.webp"><img src="docs/media/zh/export.webp" width="100%" alt="将 Aster 01 膝板写入任务副本，在 DCS 的 Su-25T 座舱内打开膝板，依次查看航线图、航路表、挂载和无线电频道"></a></p>
 
 <a id="director"></a>
 

@@ -85,6 +85,16 @@ Choose departure and arrival airfields or carriers. If both use the same site, o
 5. Reopen the exported copy for inspection. If DCS or another editor changed the source in the meantime, reimport it before synchronizing. When updating an original, keep the backup and save the project again.
 6. Check the result in the aircraft you plan to fly. Groups using the same module can share kneeboard pages in DCS. Use the page header to identify the flight.
 
+### Open the kneeboard in the DCS cockpit
+
+In **Write mission**, choose **Kneeboard only** and save a new `.miz` file. Load that copy in DCS World and enter the matching aircraft.
+
+With the default Su-25T bindings, press `Right Shift + K` to open or close the kneeboard. Press `]` for the next page and `[` for the previous page. If DCS shows its own map first, turn the pages until you see your group name in the header.
+
+The **Aster 01** flight in this recording has four pages. Check the route map and waypoint table, then review all 11 stations and the eight radio channels.
+
+<p align="center"><a href="media/en/export.webp"><img src="media/en/export.webp" width="100%" alt="Write the Aster 01 kneeboard to a mission copy, then open it in the DCS Su-25T cockpit and flip through the route, waypoints, loadout and radio presets"></a></p>
+
 <a id="live"></a>
 
 ## 5. Run a live session

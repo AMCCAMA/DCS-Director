@@ -30,17 +30,19 @@
 
 ## Director
 
+Watch the director issue commands on the map, then see the results in DCS World footage recorded in a separate demo mission at Batumi.
+
 **Place units during a live mission.** Add planes, helicopters and ground units directly on the map. You can also stage several AI groups in advance, set their positions, headings and routes, then deploy them when reinforcements are due.
 
-<p align="center"><a href="media/en/deploy.gif"><img src="media/en/deploy.gif" width="100%" alt="Stage and deploy two helicopter groups in a simulated mission"></a></p>
+<p align="center"><a href="media/en/deploy.webp"><img src="media/en/deploy.webp" width="100%" alt="Stage two UH-1Hs on the map, then watch both helicopters approach Batumi in DCS World and follow one in close-up"></a></p>
 
 **Mark locations with smoke.** Pick a point on the map and mark a rendezvous or landing zone with white, green or red smoke. For a timed smoke plume, choose its size and duration.
 
-<p align="center"><a href="media/en/smoke.gif"><img src="media/en/smoke.gif" width="100%" alt="Pick a location, select green smoke and see the simulated host response"></a></p>
+<p align="center"><a href="media/en/smoke.webp"><img src="media/en/smoke.webp" width="100%" alt="Select green smoke on the map, then watch it rise beside the runway in DCS World"></a></p>
 
 **Send live messages to a specific group.** Select the recipient group on the map and send instructions or route changes directly to its crews. Include a location or a unit’s latest coordinates and elevation, and choose how long the message stays on screen.
 
-<p align="center"><a href="media/en/message.gif"><img src="media/en/message.gif" width="100%" alt="Choose Aster 01, attach rendezvous coordinates and send a group message to the simulated host"></a></p>
+<p align="center"><a href="media/en/message.webp"><img src="media/en/message.webp" width="100%" alt="Send a regroup order to Aster 01, then zoom in on the message and coordinates in the DCS cockpit"></a></p>
 
 **Follow the action together.** Track flight trails in 2D and 3D and check speed, altitude and remaining fuel. Invited teammates can follow the same mission remotely and share control when the host grants permission.
 

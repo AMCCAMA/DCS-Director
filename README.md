@@ -30,17 +30,19 @@
 
 ## 导演控制台
 
+先看导演如何在地图上发出指令，再看巴统机场的 DCS World 实拍。游戏画面来自独立的演示任务。
+
 **实时放置单位。** 任务进行中，导演可以直接在地图上放置固定翼飞机、直升机和地面单位，也可以提前为多个 AI 编组设定位置、航向和航路，在需要时让增援入场。
 
-<p align="center"><a href="docs/media/zh/deploy.gif"><img src="docs/media/zh/deploy.gif" width="100%" alt="模拟任务中从单位库选取直升机，预放两个编组并确认入场"></a></p>
+<p align="center"><a href="docs/media/zh/deploy.webp"><img src="docs/media/zh/deploy.webp" width="100%" alt="在控制台预放两架 UH-1H，随后切到 DCS 实拍，双机飞抵巴统机场，近景跟拍其中一架"></a></p>
 
 **投放烟雾，标记现场。** 在地图上选定位置，用白色、绿色或红色烟雾标记集结点或着陆区。使用定时烟柱时，还能指定大小和持续时间。
 
-<p align="center"><a href="docs/media/zh/smoke.gif"><img src="docs/media/zh/smoke.gif" width="100%" alt="在地图上选点、选择绿色烟雾并查看模拟主机回执"></a></p>
+<p align="center"><a href="docs/media/zh/smoke.webp"><img src="docs/media/zh/smoke.webp" width="100%" alt="在控制台选择绿色烟雾，随后切到 DCS 实拍，绿烟在跑道旁升起"></a></p>
 
 **实时发送消息给指定编组。** 在地图上点选收件编组，单独发送任务指令或航线变更通知。消息可附带地点坐标或单位的最新坐标与海拔，并可设置在机组屏幕上的显示时长。
 
-<p align="center"><a href="docs/media/zh/message.gif"><img src="docs/media/zh/message.gif" width="100%" alt="选择 Aster 01，附上集合点坐标，向指定编组发送消息并查看模拟回执"></a></p>
+<p align="center"><a href="docs/media/zh/message.webp"><img src="docs/media/zh/message.webp" width="100%" alt="向 Aster 01 发送集合指令，随后切到 DCS 座舱实拍，放大查看机组收到的消息和坐标"></a></p>
 
 **跟踪态势，协同指挥。** 在二维和三维地图上跟踪飞行尾迹，查看速度、高度和剩余油量。受邀成员可远程查看同一场任务，按房主授予的权限分工协作。
 

@@ -292,6 +292,8 @@ internal static partial class Ui
         ["DCS 客户端"] = "DCS client",
         ["点击复制"] = "Click to copy",
         ["北极星志愿者航空联队联队章"] = "Polaris Volunteer Air Wing emblem",
+        ["本版源代码"] = "Source code for this version",
+        ["可按许可条款修改和再分发。本软件不提供担保。"] = "You may modify and redistribute this software under the license. No warranty is provided.",
         ["软件由Polaris制作"] = "Created by Polaris",
         ["有任何疑问欢迎联系"] = "Questions? Get in touch",
         ["欢迎加入北极星志愿者航空联队QQ：{0}"] = "Join Polaris Volunteer Air Wing · QQ {0}",
@@ -1658,6 +1660,8 @@ internal static partial class Ui
         ("Ui.DCSClient", "DCS 客户端"),
         ("Ui.ClickToCopy", "点击复制"),
         ("Ui.PolarisVolunteerAirWingEmblem", "北极星志愿者航空联队联队章"),
+        ("Ui.SourceCode", "本版源代码"),
+        ("Ui.LicenseTerms", "可按许可条款修改和再分发。本软件不提供担保。"),
         ("Ui.CreatedByPolaris", "软件由Polaris制作"),
         ("Ui.QuestionsGetInTouch", "有任何疑问欢迎联系"),
     ];

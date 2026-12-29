@@ -44,6 +44,8 @@
 /src/Workspace/*
 !/Tools/
 /Tools/*
+!/Tools/Installer/
+/Tools/Installer/*
 !/Tools/Audit/
 /Tools/Audit/*
 
@@ -92,6 +94,8 @@
 !/docs/media/zh/smoke.webp
 !/docs/Quickstart.txt
 !/global.json
+!/LICENSE
+!/docs/THIRD-PARTY-NOTICES.txt
 !/README.md
 !/Shaders/Landscape.hlsl
 !/Shaders/LiveUnits.hlsl
@@ -269,4 +273,7 @@
 !/src/Workspace/WorkspaceLayout.cs
 !/src/Workspace/WorkspaceWidgets.cs
 !/Tools/Audit/Test-PublicSource.ps1
+!/Tools/Installer/Build-Setup.ps1
+!/Tools/Installer/Polaris.iss
+!/Tools/Publish.ps1
 !/Tools/Version.targets

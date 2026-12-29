@@ -47,6 +47,40 @@ public partial class AboutWindow : Window
             };
     }
 
+    void ShowLicense(object sender, RoutedEventArgs e)
+    {
+        var file = Path.Combine(AppContext.BaseDirectory, "LICENSE");
+        try
+        {
+            var viewer = new TextBox
+            {
+                Text = File.ReadAllText(file), IsReadOnly = true, BorderThickness = new Thickness(0),
+                TextWrapping = TextWrapping.Wrap, VerticalScrollBarVisibility = ScrollBarVisibility.Auto,
+                FontFamily = new FontFamily("Consolas"), FontSize = 14, Margin = new Thickness(20, 10, 12, 16)
+            };
+            new Sheet(this, "GNU AGPL-3.0-only", 760, 680) { Body = viewer }.ShowDialog();
+        }
+        catch (Exception ex) when (ex is IOException or UnauthorizedAccessException)
+        {
+            OpenProjectLink("blob", "/LICENSE");
+        }
+    }
+
+    void OpenSource(object sender, RoutedEventArgs e) => OpenProjectLink("tree", "");
+
+    void OpenProjectLink(string section, string path)
+    {
+        var url = $"https://github.com/AMCCAMA/DCS-Director/{section}/{App.DisplayVersion}{path}";
+        try
+        {
+            System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(url) { UseShellExecute = true });
+        }
+        catch (Exception ex) when (ex is System.ComponentModel.Win32Exception or InvalidOperationException)
+        {
+            MessageBox.Show(this, url, App.DisplayName, MessageBoxButton.OK, MessageBoxImage.Information);
+        }
+    }
+
     void LoadContacts()
     {
         using var source = typeof(AboutWindow).Assembly.GetManifestResourceStream("Director.Contacts.json");

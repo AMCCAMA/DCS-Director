@@ -47,3 +47,7 @@
 **跟踪态势，协同指挥。** 在二维和三维地图上跟踪飞行尾迹，查看速度、高度和剩余油量。受邀成员可远程查看同一场任务，按房主授予的权限分工协作。
 
 <p align="center"><a href="docs/media/zh/trails.gif"><img src="docs/media/zh/trails.gif" width="49%" alt="跟踪编组与飞行尾迹"></a> <a href="docs/media/zh/display.jpg"><img src="docs/media/zh/display.jpg" width="49%" alt="查看单位筛选、攻击范围和地形"></a></p>
+
+---
+
+DCS Director 源代码采用 [GNU AGPL v3.0](LICENSE)（仅第 3 版）授权。第三方组件沿用[各自的许可证](docs/THIRD-PARTY-NOTICES.txt)。

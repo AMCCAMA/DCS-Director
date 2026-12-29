@@ -23,8 +23,9 @@ try {
             "docs/media/$locale/$file"
         }
     })
-    foreach ($p in '.gitignore','.gitattributes','global.json','README.md','docs/Home.en.md','docs/Guide.zh-CN.md','docs/Quickstart.txt',
+    foreach ($p in '.gitignore','.gitattributes','global.json','LICENSE','docs/THIRD-PARTY-NOTICES.txt','README.md','docs/Home.en.md','docs/Guide.zh-CN.md','docs/Quickstart.txt',
         'docs/Install.zh-CN.md','docs/Install.en.md','docs/Guide.en.md','Tools/Audit/Test-PublicSource.ps1',
+        'Tools/Publish.ps1','Tools/Installer/Build-Setup.ps1','Tools/Installer/Polaris.iss',
         'DCS Director.csproj','DCS Director.sln','Tools/Version.targets','src/Application/App.cs','src/Workspace/Main.xaml','src/Workspace/Main.xaml.cs',
         'Bridge/SkyDirectorHook.lua','Bridge/Catalog.lua','Bridge/Mission.lua','Shaders/Landscape.hlsl',
         'Shaders/LiveUnits.hlsl','Shaders/Natural.hlsl','Shaders/Projection.hlsl','Shaders/RangeBlend.hlsl') {

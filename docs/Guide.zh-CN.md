@@ -1,4 +1,4 @@
-# DCS导演控制台 V1.048
+# DCS导演控制台 V1.049
 
 [项目首页](../README.md)　/　[安装指南](Install.zh-CN.md)　/　**使用手册**　·　[English](Guide.en.md)
 
@@ -193,7 +193,7 @@
 ### 首次连接和升级
 
 1. 关闭 DCS 客户端、专服及旧版 SkyDirectorServer。进入「设置 → 目录与主机插件」，点选「DCS 专服」或「DCS 客户端」，自动切换到该类型上次使用的目录。同类目录有多个时，可在「主机配置目录」下拉切换。玩家自建服通常选 `%USERPROFILE%\Saved Games\DCS`，专服通常选 `%USERPROFILE%\Saved Games\DCS.dcs_serverrelease`。自定义实例先选主机类型，再点「选择文件夹」指定含 Config 的目录。每个开服实例需单独安装。
-2. 点击「安装 / 检查主机插件」。V1.048 使用 Scripts\Hooks\SkyDirectorHook.lua、Scripts\SkyDirector\Mission.lua 和 Scripts\SkyDirector\Catalog.lua。遇到已识别的旧版原装插件会先备份到 Scripts\SkyDirector\backup-时间戳。未知改动会阻止自动覆盖，需由服主对照备份处理。
+2. 点击「安装 / 检查主机插件」。V1.049 使用 Scripts\Hooks\SkyDirectorHook.lua、Scripts\SkyDirector\Mission.lua 和 Scripts\SkyDirector\Catalog.lua。遇到已识别的旧版原装插件会先备份到 Scripts\SkyDirector\backup-时间戳。未知改动会阻止自动覆盖，需由服主对照备份处理。
 3. 在玩家客户端多人游戏中创建服务器或启动专服，运行任务并解除暂停。「导演控制台」连接页和「设置 → 目录与主机插件」共用「自动识别本机主机」开关。每次启动控制台时默认开启。只检测到一个开服实例时，自动选中其主机类型和配置目录。多台同时运行时，在连接页点选目标实例。确认后点击连接。连接后右上角和右下角标明当前实例类型，断开后才能切换。两种模式分别记住配置目录。核对战区、帧号和任务时间。本机控制台通过配置目录连接 DCS。异地监管人员通过下节的 IP 连接功能加入房主控制台。普通玩家无需安装插件。离线打开 .miz 不会连接或修改正在运行的任务。
    - 自动识别会核对本机 DCS 进程正在使用的日志和最近的开服、停服记录。普通联机玩家、只有旧日志的目录不会被当作正在开服。识别范围包括当前用户 Saved Games 下的各实例和已记住的本地自定义目录。每个主机仍需安装插件。
    - 可以先打开控制台。连接页每隔约 3 秒复查一次，点击连接也会复查。尚未识别到主机时暂用当前目录，首次等待快照期间若识别到唯一主机，会跟随切换。收到任务快照后不再自动换服。

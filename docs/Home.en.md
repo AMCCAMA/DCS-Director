@@ -47,3 +47,7 @@ Watch the director issue commands on the map, then see the results in DCS World 
 **Follow the action together.** Track flight trails in 2D and 3D and check speed, altitude and remaining fuel. Invited teammates can follow the same mission remotely and share control when the host grants permission.
 
 <p align="center"><a href="media/en/trails.gif"><img src="media/en/trails.gif" width="49%" alt="Follow airborne groups and their trails"></a> <a href="media/en/display.jpg"><img src="media/en/display.jpg" width="49%" alt="Filter units and inspect range overlays"></a></p>
+
+---
+
+DCS Director source code is licensed under [GNU AGPL v3.0 only](../LICENSE). Third-party components retain [their own licenses](THIRD-PARTY-NOTICES.txt).

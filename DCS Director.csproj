@@ -7,12 +7,14 @@
     <RootNamespace>Director</RootNamespace>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <Version>1.0.48</Version>
-    <DirectorFingerprint>71E5017226576C1EF6EB600DDAF2D81A038072F8B61E239BCB6D7D3981DCDF36</DirectorFingerprint>
-    <InformationalVersion>V1.048</InformationalVersion>
+    <Version>1.0.49</Version>
+    <DirectorFingerprint>671D35DA29A743A5F6214C5D88CAA32C95989E3335E4CF4E9040BEA15AB77085</DirectorFingerprint>
+    <InformationalVersion>V1.049</InformationalVersion>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <PlatformTarget>x64</PlatformTarget>
     <NuGetAuditMode>all</NuGetAuditMode>
+    <PackageLicenseExpression>AGPL-3.0-only</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/AMCCAMA/DCS-Director</RepositoryUrl>
     <ApplicationIcon Condition="Exists('Assets\director.ico')">Assets\director.ico</ApplicationIcon>
     <Product>$(AssemblyName)</Product>
     <AssemblyTitle>$(AssemblyName)</AssemblyTitle>
@@ -39,6 +41,7 @@
     <LocalMapFile Include="Assets\director.ico;Assets\PolarisB2.png;Assets\PolarisWing.png;Assets\F16C-profile.png;Assets\Airfields.tsv;Assets\RunwayEnds.tsv;Assets\valley.bin;Assets\wide.bin;Assets\overview0.dat;Assets\overview1.dat;Assets\overview2.dat;Assets\overview3.dat;Assets\overview4.dat;Assets\MarianasWWII.json;Assets\MarianasWWII.tiles" />
     <Content Include="@(LocalMapFile->Exists())" CopyToOutputDirectory="PreserveNewest" />
     <!-- Preserve relative links in the offline manuals. Only ship the listed illustrations. -->
+    <Content Include="LICENSE;docs\THIRD-PARTY-NOTICES.txt" CopyToOutputDirectory="PreserveNewest" />
     <Content Include="README.md;docs\Home.en.md;docs\Guide.zh-CN.md;docs\Guide.en.md;docs\Install.zh-CN.md;docs\Install.en.md;docs\media\director.svg" CopyToOutputDirectory="PreserveNewest" />
     <Illustration Include="setup.svg;folder.png;kneeboard.jpg;export.jpg;director.jpg;display.jpg;route.gif;trails.gif;range.gif;loadout.gif;radio.gif;export.webp;deploy.webp;smoke.webp;message.webp" />
     <Content Include="@(Illustration->'docs\media\zh\%(Identity)');@(Illustration->'docs\media\en\%(Identity)')" CopyToOutputDirectory="PreserveNewest" />

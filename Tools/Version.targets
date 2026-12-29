@@ -50,7 +50,7 @@
                         }
                         var relative=item.ItemSpec.Replace('\\','/');
                         var optional=relative.StartsWith("Assets/") || relative.StartsWith("UnitArt/") || relative.StartsWith("Local/")
-                            || relative.StartsWith("Tools/Installer/") || relative=="Tools/Publish.ps1";
+                            || relative.StartsWith("Tools/Installer/Art/") || relative.EndsWith(".isl",StringComparison.OrdinalIgnoreCase);
                         (optional ? local : source).Append(relative).Append(':').Append(BitConverter.ToString(sha.ComputeHash(bytes))).Append('\n');
                     }
                     var hash=BitConverter.ToString(sha.ComputeHash(utf.GetBytes(source.ToString()))).Replace("-","");
@@ -94,7 +94,7 @@
   <Target Name="UpdateDirectorVersion" BeforeTargets="PrepareForBuild;GetAssemblyVersion"
           Condition="'$(MSBuildProjectFile)'=='DCS Director.csproj' and '$(DesignTimeBuild)'!='true' and '$(SkipVersionUpdate)'!='true'">
     <ItemGroup>
-      <DirectorInput Include="$(MSBuildProjectFile);src\**\*.cs;src\**\*.xaml;Local\Checks\**\*.cs;Bridge\*.lua;Shaders\*.hlsl;UnitArt\*.resources;UnitArt\*.gz;UnitArt\*.tsv;docs\Guide.zh-CN.md;docs\Quickstart.txt;Tools\Version.targets;Tools\Installer\*.iss;Tools\Installer\*.ps1;Tools\Installer\*.isl;Tools\Installer\Art\*.bmp" />
+      <DirectorInput Include="$(MSBuildProjectFile);src\**\*.cs;src\**\*.xaml;Local\Checks\**\*.cs;Bridge\*.lua;Shaders\*.hlsl;UnitArt\*.resources;UnitArt\*.gz;UnitArt\*.tsv;docs\Guide.zh-CN.md;docs\Quickstart.txt;docs\THIRD-PARTY-NOTICES.txt;Tools\Version.targets;Tools\Installer\*.iss;Tools\Installer\*.ps1;Tools\Installer\*.isl;Tools\Installer\Art\*.bmp" />
       <DirectorInput Include="Tools\Publish.ps1" Condition="Exists('Tools\Publish.ps1')" />
       <DirectorInput Include="Local\InstallRoots.txt" Condition="Exists('Local\InstallRoots.txt')" />
       <DirectorInput Include="Local\Contacts.json" Condition="Exists('Local\Contacts.json')" />

@@ -81,6 +81,17 @@
     <Border Background="#E6E8F3" Height="1" Margin="9,7"/>
     <Button x:Name="Wing" Style="{StaticResource Contact}" Foreground="#453A9E"/>
    </StackPanel>
+   <Border BorderBrush="#E6E8F3" BorderThickness="0,1,0,0" Margin="20,0,20,17" Padding="0,12,0,0">
+    <StackPanel>
+     <TextBlock HorizontalAlignment="Center" FontSize="14">
+      <Hyperlink Click="ShowLicense" Foreground="#413797">AGPL-3.0-only</Hyperlink>
+      <Run Text="    ·    " Foreground="#8991A5"/>
+      <Hyperlink Click="OpenSource" Foreground="#413797"><Run Text="{DynamicResource Ui.SourceCode}"/></Hyperlink>
+     </TextBlock>
+     <TextBlock Text="{DynamicResource Ui.LicenseTerms}" TextAlignment="Center" TextWrapping="Wrap"
+                Foreground="#5B6480" FontSize="12" Margin="0,6,0,0"/>
+    </StackPanel>
+   </Border>
   </StackPanel>
  </Border>
 </Window>
